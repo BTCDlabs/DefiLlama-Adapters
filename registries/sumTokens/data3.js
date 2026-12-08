@@ -530,6 +530,16 @@ module.exports = {
     "somnia": {
       "tvl": { "tokensAndOwners": [[ADDRESSES.somnia.USDC,"0x47fD2f18426f67106DBaC82F6d21D446c5F2120b"],[ADDRESSES.somnia.USDC,"0xD53E3F3b73513F2147377ef8f573f649cF60100c"],["0xC5098b3cA516784323872F17235fa074E167D3D2","0x25bfF6B7B5E2243424F38E75de7ab03C0522a5EA"],["0xC5098b3cA516784323872F17235fa074E167D3D2","0xed32F048D6a47923D38eCeD868d6f8b0eB4852bd"],[ADDRESSES.somnia.WETH,"0xa936da11B57b50A344e1293AAaE5232885ea2bDE"],[ADDRESSES.somnia.WETH,"0x9653a7355849B7691802A6AA49fDe18eF5ba633d"]], "owners": ["0x035De7403eac6872787779CCA7CCF1b4CDb61379","0x68c8f6fb1EA19A28F25358Ff00b8Ed8E1216df30","0x47fD2f18426f67106DBaC82F6d21D446c5F2120b","0xD53E3F3b73513F2147377ef8f573f649cF60100c","0x25bfF6B7B5E2243424F38E75de7ab03C0522a5EA","0xed32F048D6a47923D38eCeD868d6f8b0eB4852bd","0xa936da11B57b50A344e1293AAaE5232885ea2bDE","0x9653a7355849B7691802A6AA49fDe18eF5ba633d"], "tokens": ["0x00000022dA000002656c64D9eA6011ea952D008A",ADDRESSES.null] },
     },
+    // Somnia Tokyo (chainId 50321): spot SpotPools + their SpotStopOrderRegistries. Tokens are the Hyperlane synthetics of the Somnia mainnet assets
+    "somnia_tokyo": {
+      "tvl": { "owners": ["0xe2bee2309eec9c67754c306b5e070a158c99773a","0x936c3b93765ac6a930e1057f58eab091ef128238","0x7ff6542baf5afd01aeab8d5eed0f1598ebc33677","0x96466705350c01f4703b8215d4f0cfddbe0902c1","0xdbe4760c5bb086ae15d2bf8cc9b0caf3a22f7902","0xae926350d7759f4c432077bd0bcdba4a6eda8769","0xc517171260d7968ae9e8fec54f71372a7bfb65c6","0x726d757829ea537b777f5a805d9ccf02a1f9451e","0x84e2e5d6d55bd327bc9835441621d657c29826b4","0x9538c6a87328a5388dc5d4a83efac242d0454884"], "tokens": [ADDRESSES.somnia_tokyo.USDso,ADDRESSES.somnia_tokyo.WETH,ADDRESSES.somnia_tokyo.WBTC,ADDRESSES.somnia_tokyo.USDC,ADDRESSES.somnia_tokyo.USDT,ADDRESSES.null] },
+    },
+  },
+  "dreamdex-perps": {
+    "methodology": "dreamDEX perpetuals on Somnia Tokyo. TVL is the USDso collateral held by the shared MarginBank (trader margin for every perp market) and by the insurance fund.",
+    "somnia_tokyo": {
+      "tvl": { "owners": ["0xde96cbc9b72fb7317f8c4f1005fbb41fe8df582a","0x5ea6b16aba789d870c3f282a4998deb72a063400"], "tokens": [ADDRESSES.somnia_tokyo.USDso] },
+    },
   },
   "instrumental": {
     "methodology": "Instrumental can be LP'ed and LP can be staked or locked (pool2s). Plus STRM itself can be locked against veSTRM (staking). Vaults coming soon.",
@@ -1037,15 +1047,25 @@ module.exports = {
     }
   },
   "antseed": {
-    "methodology": "TVL is the USDC deposited by buyers for inference payments plus the legacy USDC stake that remains locked by sellers during Antseed's staking migration. Protocol-owned funds and ANTS token staking are excluded.",
+    "methodology": "TVL is the USDC deposited by buyers for inference payments plus the legacy USDC stake that remains locked by sellers during Antseed's staking migration. Staking is the ANTS locked in the Locked Antseed Stake contract. Protocol-owned funds are excluded.",
     "base": {
-      "owners": [
-        "0x0F7a3a8f4Da01637d1202bb5443fcF7F88F99fD2", // AntseedDeposits: buyer prepaid credits
-        "0x3652E6B22919bd322A25723B94BB207602E5c8e6", // AntseedStaking: legacy seller stake
-      ],
-      "tokens": [
-        ADDRESSES.base.USDC
-      ]
+      "tvl": {
+        "owners": [
+          "0x0F7a3a8f4Da01637d1202bb5443fcF7F88F99fD2", // AntseedDeposits: buyer prepaid credits
+          "0x3652E6B22919bd322A25723B94BB207602E5c8e6", // AntseedStaking: legacy seller stake
+        ],
+        "tokens": [
+          ADDRESSES.base.USDC
+        ]
+      },
+      "staking": {
+        "owners": [
+          "0x8Bf4d39AA13F3CB03F87D9500767fBc4D0940652", // Locked Antseed Stake
+        ],
+        "tokens": [
+          "0xa87EE81b2C0Bc659307ca2D9ffdC38514DD85263", // ANTS
+        ]
+      }
     }
   },
   "charity-billionaire": {
@@ -1149,7 +1169,7 @@ module.exports = {
     }
   },
   "tacit": {
-    "methodology": "TVL is the assets held by Tacit's contracts: the ETH, USDC, USDT and wstETH wrapped into the ConfidentialPool on Ethereum, the ETH shielded in the TacitEvmPool on Ethereum, Base and Robinhood Chain, and the wstETH escrowed in the CollateralEngine that backs Bitcoin locks. Balances are read from the contracts; Tacit's own token (TAC) is not counted.",
+    "methodology": "TVL is the assets held by Tacit's contracts: the ETH, USDC, USDT, wstETH and SPX6900 wrapped into the ConfidentialPool on Ethereum, the ETH shielded in the TacitEvmPool on Ethereum, Base and Robinhood Chain, and the wstETH escrowed in the CollateralEngine that backs Bitcoin locks. Balances are read from the contracts; Tacit's own token (TAC) is not counted.",
     "start": "2026-09-17",
     "ethereum": {
       "owners": [
@@ -1161,7 +1181,8 @@ module.exports = {
         ADDRESSES.null,
         ADDRESSES.ethereum.WSTETH,
         ADDRESSES.ethereum.USDC,
-        ADDRESSES.ethereum.USDT
+        ADDRESSES.ethereum.USDT,
+        "0xE0f63A424a4439cBE457D80E4f4b51aD25b2c56C"
       ]
     },
     "base": {
@@ -1226,6 +1247,16 @@ module.exports = {
         "0x71C66449d2528E23514A9c197BFD55Ae9DB3B714", // wtTSM
         "0x19F89aaEf8a93f38A974beca9776f09aB844887F", // wtSPCX
       ]
+    },
+  },
+  "biribi": {
+    methodology: "TVL counts the USDC and DAI held by the Biribi bankroll vaults on Arbitrum, including locked wagers and reserves. BRB held in the BRB bankroll vault is reported as staking.",
+    "arbitrum": {
+      "tvl": { "tokensAndOwners": [
+        [ADDRESSES.arbitrum.USDC_CIRCLE, "0x46206b1c1fc631fd6fcf2aa2503f9cb022da96ba"],
+        [ADDRESSES.arbitrum.DAI, "0x137dd55e422b1881ad1566ce21e2e4f393bb37b2"],
+      ] },
+      "staking": { "tokensAndOwners": [["0x58871cf545f8f0df790443492a80edc414df4504", "0x5f9332b04b2590850c7681850ca445ddf7f64aa9"]] }, // BRB
     },
   },
   "bb84": {
@@ -1301,4 +1332,40 @@ module.exports = {
       "solOwners": ["6ShdjduDkwcBi9jEeYQFbAvsqUGgYrX2ASxjfHypEkYa"]
     },
   },
+  "ipusd": {
+    "methodology": "ipUSD reserves (USDSC and USDC.e held by the IPUSDWrapper contract) plus the reserve assets backing sIPUSD, the yield-bearing version of ipUSD (PGIP+ held by the IP Vault contract). ipUSD held inside the IP Vault is excluded to avoid counting the same reserves twice.",
+    "start": "2026-10-24",
+    "soneium": {
+      "tvl": {
+        "tokensAndOwners": [
+          ["0x3f99231dD03a9F0E7e3421c92B7b90fbe012985a", "0xef63d926A0d15e6e7d96d767665f9312Cb7993C4"],
+          ["0xbA9986D2381edf1DA03B0B9c1f8b00dc4AacC369", "0xef63d926A0d15e6e7d96d767665f9312Cb7993C4"],
+          ["0x0D90a6eE85d5668734bb3A515147f53EBDfE866c", "0x2Ba3FC5BDbBE7BE2630fB71e759739625246bCd9"]
+        ]
+      }
+    }
+  },
+  "h10x": {
+    "timetravel": false,
+    "methodology": "TVL is the basket of Hedera tokens held by the H10X vault (0.0.10907483), which backs every H10X token 1:1: issuing H10X requires depositing the proportional basket and redeeming returns it. Balances are read from the Hedera mirror node. H10X liquidity in SaucerSwap pools is not counted (it is part of SaucerSwap TVL), and H10X held by the vault as unclaimed fees is not counted either (it is backed by the same basket).",
+    "hedera": {
+      // H10X vault; basket changes only by governance (addComponent), update this list when it does
+      "owners": ["0.0.10907483"],
+      "tokens": [
+        "0.0.1456986",  // WHBAR
+        "0.0.10082597", // WBTC (LayerZero)
+        "0.0.1460200",  // xSAUCE
+        "0.0.9770617",  // WETH (LayerZero)
+        "0.0.3716059",  // DOVU
+        "0.0.4794920",  // PACK
+        "0.0.834116",   // HBARX
+        "0.0.7893707",  // GIB
+      ]
+    }
+  },
+  "lachesis": {
+    methodology: 'Counts native HYPE held by the Lachesis Lucky Six contract. Fees transferred to the fee recipient and funds held outside the contract are not counted.',
+    elysium: { owners: ["0xAB08C0e71d21e61A13Af50b7ddf9d29971CAF6f3"], tokens: [ADDRESSES.null]}
+  }
+
 }

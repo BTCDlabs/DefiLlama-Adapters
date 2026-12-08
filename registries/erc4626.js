@@ -216,6 +216,12 @@ const configs = {
     base: ['0xd85A4301706124699CbA8d0b59E5ED635360868b'],
     arbitrum: ['0x25cf6D8BacCFbF66DC0567844182F063b8BD0051', '0x82bDeB9239d33AAE4b8c38C0C0ef3B088b0Fc791'],
   },
+  'opportunity': {
+    start: '2026-11-27',
+    doublecounted: true,
+    methodology: 'TVL is the USDG in the Opportunity Arbitrum ERC-4626 fee-wrapper vault, read from totalAssets(). This includes idle USDG and USDG allocated to the Steakhouse USDG Pro vault on Morpho. The allocated portion is also counted by Morpho.',
+    arbitrum: ['0x80351B0eF3bE9218889389019cCB865B4e9D1e6C'],
+  },
   'zensats': {
     doublecounted: true,
     methodology: "TVL is the total assets held in ZenSats ERC4626 vaults, measured via totalAssets().",
@@ -560,6 +566,32 @@ const configs = {
     methodology: 'Counts the USDC value of RWI Vault shares via totalAssets(), which accrues at the on-chain fixed yield rate. Deposits are deployed by the Vault Operator into tokenised onchain and offchain insurance opportunities. Assets are held as Pendle PT-reUSDe, so the same capital is also counted in Re and Pendle TVL.',
     ethereum: ['0xcAFeAA466736ac01e0AC9Ca72644beF348694731'],
     },
+  'enmonetic': {
+    methodology: 'TVL is the totalAssets of the Enmonetic vaults, which allocate deposits to lending markets such as Aave, Compound, Fluid and Morpho.',
+    start: '2026-09-14', // USDC vault deploy
+    doublecounted: true,
+    ethereum: [
+      '0x585b8e4160607339ff425baf75b22506c1779fc2', // USDC vault (fUSDC)
+      '0x91134a0450628846b3853e93444a7cd20a02f4ba', // USDT vault (fUSDT)
+    ],
+  },
+  'blueberry-matrix': {
+    methodology: 'Counts underlying assets deposited in the Blueberry WFUSE and USDC auto-rebalancing ERC-4626 vaults on Fuse.',
+    start: '2026-11-29',
+    doublecounted: true,
+    fuse: [
+      '0xf1227c2419f3535d918B0174b7Df5AbC602d718e', // bbWFUSE
+      '0x1d8E8039BB0579AbAD230f4B9Cc05dF8815c8b52', // bbUSDC
+    ],
+  },
+  'asentz': {
+    methodology: 'Counts totalAssets() of the Asentz ERC-4626 vault on Base, read on-chain and denominated in its underlying asset (USDC). The vault allocates to Aerodrome Slipstream and Uniswap V3 concentrated-liquidity positions, which are already counted by those DEXs, so it is marked doublecounted.',
+    start: '2026-12-03',
+    doublecounted: true,
+    base: [
+      '0x8D8438489ac5E6A94cA23aC2ED9b2e3FEEAFEb8b', // Asentz USDC vault (ERC1967 proxy)
+    ],
+  },
   // --- custom-abi vaults (migrated 2026-10-22) ---
   'deq': {
     ethereum: { vaults: ['0x3742f3Fcc56B2d46c7B8CA77c23be60Cd43Ca80a'], tokenAbi: 'avail', balanceAbi: 'assets' },
@@ -574,6 +606,13 @@ const configs = {
     methodology: 'TVL is SAPIEN held by the Base ERC-4626 Sapien PoQ Vault, measured on-chain via totalAssets(). Protocol-owned SAPIEN in RewardsController is excluded.',
     start: '2026-04-07',
     base: { vaults: [], stakingVaults: ['0x60Bf63729f688287a450299962b36Cef0aFfaa42'] },
+  },
+  'hypertokens': {
+    methodology: 'TVL is the sum of ERC-4626 totalAssets() across the Ensemble iVOL and VOL vaults on HyperEVM, counted in their underlying USDC. Hyper Tokens (hypertokens.io) is the non-custodial front end for trading these ~6x leveraged BTC exposure tokens.',
+    hyperliquid: [
+      '0x59A72A4b8D632005112f7D2bc0D035E06bE043D9', // iVOL
+      '0xEb22eC1b402dcc4155B9D8d2E1db2f2d229162CC', // VOL
+    ],
   },
 }
 

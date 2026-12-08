@@ -3,7 +3,7 @@ const sdk = require('@defillama/sdk')
 
 const CONTANGO_PROXY = "0x6Cae28b3D09D8f8Fc74ccD496AC986FC84C0C24E";
 const CONTANGO_LENS_PROXY = "0xe03835Dfae2644F37049c1feF13E8ceD6b1Bb72a";
-const goldskyGraphUrl = (chain) => `https://api.goldsky.com/api/public/project_cmgz86r3700015ep2fvxn0ipr/subgraphs/v2-${chain}/v0.0.24/gn`
+const goldskyGraphUrl = (chain, version = '0.0.24') => `https://api.goldsky.com/api/public/project_cmgz86r3700015ep2fvxn0ipr/subgraphs/v2-${chain}/v${version}/gn`
 const PAGE_SIZE = 1000
 
 const excludedIds_arb = [
@@ -13,7 +13,8 @@ const excludedIds_arb = [
   "0x574554485553444300000000000000000bffffffff00000000000000000001e8",
   "0x574554485553444300000000000000000bffffffff0000000000000000000309",
   "0x776545544857455448000000000000000bffffffff0000000000000000003099",
-  "0x777374455448574554480000000000000bffffffff00000000000000000010a7"
+  "0x777374455448574554480000000000000bffffffff00000000000000000010a7",
+  "0x54414e474f555344430000000000000010ffffffff0000000000000000005ace", // TANGO/USDC, lens returns 2.5B TANGO collateral (> 1B supply) and 1.69M USDC debt for a 429k TANGO (~$1.7k) position, so debt is excluded from borrowed too
 ];
 
 const config = {
@@ -26,7 +27,7 @@ const config = {
   optimism: {
     contango: CONTANGO_PROXY,
     contango_lens: CONTANGO_LENS_PROXY,
-    graphUrl: goldskyGraphUrl('optimism'),
+    graphUrl: goldskyGraphUrl('optimism', '0.0.25'),
   },
   ethereum: {
     contango: CONTANGO_PROXY,

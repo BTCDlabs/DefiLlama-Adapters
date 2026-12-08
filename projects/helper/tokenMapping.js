@@ -42,19 +42,16 @@ const ibcMappings = {
 }
 
 const fixBalancesTokens = {
+  // OmniCoin L1 (chain 88008): USDC arrives as an ICTT ERC20TokenRemote minted
+  // 1:1 against collateral on Avalanche; the coins service has no price for the
+  // bridged address on this chain.
+  xom: {
+    '0x81f4072fcca24d373ffcb34c248995dfc6c1219c': { coingeckoId: 'usd-coin', decimals: 6 },
+  },
   provenance: {
     'ueurc.figure.se': { coingeckoId: 'euro-coin', decimals: 6 },
     'pm.pool.asset.3hjz8rcr3pejdc3msntlvy': { coingeckoId: 'usd-coin', decimals: 0 },
     'pm.pool.asset.1y3flutqcyuf8duew1vj2g': { coingeckoId: 'usd-coin', decimals: 0 },
-  },
-  // ZIGChain v5 migrates the native denom from uzig (6 decimals) to azig (18 decimals);
-  // azig is not priced under zigchain:azig by the coins service yet
-  zigchain: {
-    azig: { coingeckoId: 'zignaly', decimals: 18 },
-  },
-  // the coins service has no platon:<null address> entry for the gas token
-  platon: {
-    [ADDRESSES.null]: { coingeckoId: 'platon-network', decimals: 18 },
   },
 }
 

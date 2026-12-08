@@ -15,6 +15,11 @@ const bitcoinAddressBook = require('../projects/helper/bitcoin-book/index.js')
 // Adapters using ohmStaking/ohmTreasury, sumChainTvls, mergeExports, isComplex
 // with extra custom code, or any logic beyond a single treasuryExports() call
 // stay as individual files in projects/treasury/.
+
+// Since the 2026-10-22 Aerodrome -> Aero migration, veAERO (and OP veVELO) locks live on as sAERO stakes
+// on the Aero VotingEscrow on Base, owned by the treasury's Base address
+const sAERO = { isAltAbi: true, baseToken: '0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee', veNft: '0xBF7977E1521e9a3032bf7243Ee4712f311f13915', lockedAbi: 'function staked(uint256) view returns (uint128 amount, uint48 end, bool isPermanent)', fromBlock: 52688150 }
+
 const gmxOwners = [
         '0x4bd1cdaab4254fc43ef6424653ca2375b4c94c0e',
         '0xc6378ddf536410c14666dc59bc92b5ebc0f2f79e',
@@ -84,6 +89,22 @@ const configs = {
       ],
       ownTokens: ['0xd7c49CEE7E9188cCa6AD8FF264C1DA2e69D4Cf3B', '0x0d438F3b5175Bebc262bF23753C1E53d03432bDE'],
       owners: ['0x586b9b2F8010b284A0197f392156f1A7Eb5e86e9', '0xfc64382c9ce89ba1c21692a68000366a35ff0336'],
+    },
+  },
+  'treasury/groypfi': {
+    ton: {
+      owners: [
+        'UQDu4AiT__JKuqT0Znje0RoXIQMPcj4uIGYZme3UK4hFlE_Q', // house wallet + $GROYP buybacks (groypfihouse.ton)
+        'UQCvlNDUcVJq55xVNV9BvCC1KUaMVUetnUkr_sSovHTLmTsj', // house wallet
+        'UQAuMfZUcQoiOt-S4vWJhlT2Qlewgrmi99AQ4ISEjDCAIR-i', // house wallet
+        'UQDz_6Hyrq2AgMIWw4S5xPH9OBMcaerRp14y94T-cRJistBx', // house wallet
+        'EQCDgsSX3XV1PHIK59-pCcn8GpsqYT7rixgd4EhWGiaKK6Vt', // GroypFi multisig
+        'UQCnkAaVs7fNpub-w3NfFVYmQtVUldPc7RZj2_CMiKoXfikn', // GroypFi $GROYP reserve wallet
+      ],
+      tokens: [nullAddress, ADDRESSES.ton.USDT],
+      onlyWhitelistedTokens: true,
+      useTonApiForPrices: false,
+      ownTokens: ['EQAtwo6qMNwtr0iTA9eKVZ32cuACFJ0VKd78GrBWOe83-X1P'],
     },
   },
   'treasury/hegic': {
@@ -393,6 +414,115 @@ const configs = {
       owners: ['0xBe85413851D195fC6341619cD68BfDc26a25b928'],
       ownTokens: ['0xf329e36C7bF6E5E86ce2150875a84Ce77f477375'],
     },
+    // Collectors below: RESERVE_TREASURY_ADDRESS() of every aToken listed by the chain's AaveProtocolDataProvider (projects/aave-v3)
+    plasma: {
+      tokens: [
+        nullAddress,
+        '0x5D72a9d9A9510Cd8cBdBA12aC62593A58930a948', // aUSDT0
+        '0xAd571979b4245E163A7E2119EB4dFd94AfDaebC5', // aGHO
+        '0xb77E872A68C62CfC0dFb02C067Ecc3DA23B4bbf3', // GHO
+        '0x7519403E12111ff6b710877Fcd821D0c12CAF43A', // aUSDe
+        '0x5aA4bc74811D672DA5308019dA4779f673e60B47', // aWXPL
+        '0xD4eE376C40EdC83832aAaFc18fC0272660F5e90b', // asyrupUSDT
+        '0xf1aB7f60128924d69f6d7dE25A20eF70bBd43d07', // aWETH
+      ],
+      owners: ['0x5e2d083417d12d4b0824e14ecd48d26831f4da7d'], // Aave V3 Collector
+    },
+    base: {
+      tokens: [nullAddress],
+      owners: ['0xba9424d650a4f5c80a0da641254d1acce2a37057'], // Aave V3 Collector
+      ownTokens: ['0x63706e401c06ac8513145b7687A14804d17f814b'],
+    },
+    monad: {
+      tokens: [
+        nullAddress,
+        '0xfc421aD3C883Bf9E7C4f42dE845C4e4405799e73', // GHO
+        '0x35a73BAcb179d3740395A3ceCc87FF2e581d6042', // aUSDC
+        '0x9531E6bC99D7F7f0596ed7bA5b846Ba9Eb60468c', // aUSDT0
+        '0xDBb2e1b6BC94328Df2662A1796AB6A23fCde3199', // amUSD
+        '0x37cAbe3eDD86165886877Cc8b6Be10269f21893d', // aUSDe
+        '0x4586face17B0e3D4d51EcABb4B4EBC2354b61b0D', // aGHO
+        '0xdeBFeDF35faEd5d1664E553545e144C02227A2Ec', // aAUSD
+        '0x4377b53aAA8b8e3fF7AA2843832CAF004f5Cb8b6', // aWETH
+      ],
+      owners: ['0x22a14267f9f8ba21d11898f0772e652b09e6a8a1'], // Aave V3 Collector
+    },
+    mantle: {
+      tokens: [
+        nullAddress,
+        '0x7053bAD224F0C021839f6AC645BdaE5F8b585b69', // aUSDT0
+        '0xeAC30Ed8609F564aE65C809C4bf42dB2fF426D2C', // aWETH
+        '0xcb8164415274515867ec43CbD284ab5d6d2b304F', // aUSDC
+        '0xb9aCA933C9c0aa854a6DBb7b12f0CC3FdaC15ee7', // aUSDe
+        '0x8917d4eE4609f991b559DAF8D0aD1b892c13B127', // aGHO
+      ],
+      owners: ['0x0cd2670339cd520bf9428ad881be60a698ab9b32'], // Aave V3 Collector
+    },
+    bsc: {
+      tokens: [nullAddress],
+      owners: ['0x25ec457d1778b0e5316e7f38f3c22baf413f1a8c'], // Aave V3 Collector
+    },
+    xdai: {
+      tokens: [nullAddress],
+      owners: ['0x3e652e97ff339b73421f824f5b03d75b62f1fb51'], // Aave V3 Collector
+    },
+    megaeth: {
+      tokens: [nullAddress],
+      owners: ['0x7e195b3fc91fdd51a9cd5070cc044602212ac983'], // Aave V3 Collector
+    },
+    metis: {
+      tokens: [nullAddress],
+      owners: ['0xb5b64c7e00374e766272f8b442cd261412d4b118'], // Aave V3 Collector
+    },
+    sonic: {
+      tokens: [
+        nullAddress,
+        '0x578Ee1ca3a8E1b54554Da1Bf7C583506C4CD11c6', // aUSDC
+        '0x6C5E14A212c1C3e4Baf6f871ac9B1a969918c131', // awS
+        '0xe18Ab82c81E7Eecff32B8A82B1b7d2d23F1EcE96', // aWETH
+        '0xeAa74D7F42267eB907092AF4Bc700f667EeD0B8B', // astS
+        '0x29219dd400f2Bf60E5a23d13Be72B486D4038894', // USDC
+        '0x50c42dEAcD8Fc9773493ED674b675bE577f2634b', // WETH
+      ],
+      owners: ['0x1ab55bbdd5df0782bbcf73553af93bc6b29a286b'], // Aave V3 Collector
+    },
+    scroll: {
+      tokens: [nullAddress],
+      owners: ['0x90eb541e1a431d8a30ed85a77675d1f001128cb5'], // Aave V3 Collector
+    },
+    era: {
+      tokens: [
+        nullAddress,
+        '0xE977F9B2a5ccf0457870a67231F23BE4DaecfbDb', // aUSDC
+        '0xb7b93bCf82519bB757Fd18b23A389245Dbd8ca64', // aWETH
+        '0xC48574bc5358c967d9447e7Df70230Fdb469e4E7', // aUSDT
+        '0xd6cD2c0fC55936498726CacC497832052A9B2D1B', // aZK
+        '0xd4e607633F3d984633E946aEA4eb71f92564c1c9', // awstETH
+        '0xF3c9d58B76AC6Ee6811520021e9A9318c49E4CFa', // asUSDe
+      ],
+      owners: ['0xd69cbda644c6be817aafb5fd9174f50c33803b6b'], // Aave V3 Collector
+    },
+    celo: {
+      tokens: [nullAddress],
+      owners: ['0xc959439207da5341b74adcdac59016aa9be7e9e7'], // Aave V3 Collector
+    },
+    linea: {
+      tokens: [
+        nullAddress,
+        '0x787897dF92703BB3Fc4d9Ee98e15C0b8130Bf163', // aWETH
+        '0x374D7860c4f2f604De0191298dD393703Cce84f3', // aUSDC
+        '0x88231dfEC71D4FF5c1e466D08C321944A7adC673', // aUSDT
+        '0x58943d20e010d9E34C4511990e232783460d0219', // awstETH
+        '0x37f7E06359F98162615e016d0008023D910bB576', // aWBTC
+        '0x61B19879F4033c2b5682a969cccC9141e022823c', // amUSD
+        '0x0C7921aB4888fd06731898b3fffFeB06781D5F4F', // aweETH
+      ],
+      owners: ['0x86e2938dae289763d4e09a7e42c5ccca62cf9809'], // Aave V3 Collector
+    },
+    soneium: {
+      tokens: [nullAddress],
+      owners: ['0xc7b3cc5f5988613b0d620623c514edfb32539720'], // Aave V3 Collector
+    },
   },
   'treasury/aavegotchi': {
     ethereum: {
@@ -472,6 +602,19 @@ const configs = {
     arbitrum: {
       tokens: [nullAddress],
       owners: ['0xd16d904b68429b93f1dfcd837f61aedcd224e8f4'],
+    },
+  },
+  'treasury/aeon': {
+    base: {
+      owners: [
+        '0xf1e958db7d1e4c074377946018ad645db4fb158e', // Treasury Safe (3-of-3)
+        '0x67976cebb5266b50a08c0dcb676e03baf305e3a2', // deployer wallet, receives the swap fee
+      ],
+      ownTokens: ['0xbf8e8f0e8866a7052f948c16508644347c57aba3'], // AEON
+      tokens: [nullAddress, ADDRESSES.base.WETH, ADDRESSES.base.USDC, '0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB'], // aBasUSDC
+    },
+    solana: {
+      owners: ['8mjMdpdLLt8TPtBtghZmMGnVDAvDmsJZhkBypyDusnCY', 'E3WDuSNakCyA24hnFiqJQohZw4kehcSjxj2HpFSNycQn'],
     },
   },
   'treasury/aimstrong': {
@@ -588,8 +731,13 @@ const configs = {
   },
   'treasury/alienbase': {
     base: {
-      owners: ['0x4aB9070B7680f802cBf8322e597a4409902171e5'],
-      ownTokens: ['0x1dd2d631c92b1aCdFCDd51A0F7145A50130050C4'],
+      owners: ['0x4aB9070B7680f802cBf8322e597a4409902171e5'], // DAO Multisig (Gnosis Safe 5-of-8; factory owner, feeToSetter)
+      ownTokens: [
+        '0x1b23704e3f4bc7081fb00cec582183e3fe43cef7', // ALB
+        '0x1dd2d631c92b1aCdFCDd51A0F7145A50130050C4', // legacy ALB
+        '0x32d9f29170a023794025375df6949f56844e4473', // esALB
+        '0x7fdb2cbe3dd946b6b4521d4a2cce62296ec1441d', // govALB
+      ],
     },
   },
   'treasury/alkimiya': {
@@ -1413,23 +1561,6 @@ const configs = {
       ownTokens: ['0x99b2B1A2aDB02B38222ADcD057783D7e5D1FCC7D'],
     },
   },
-  'treasury/compound': {
-    ethereum: {
-      tokens: [
-        nullAddress,
-        '0xf650C3d88D12dB855b8bf7D11Be6C55A4e07dCC9',
-        '0xE41d2489571d322189246DaFA5ebDe1F4699F498',
-        '0x39AA39c021dfbaE8faC545936693aC917d5E7563',
-        '0xc00e94Cb662C3520282E6f5717214004A7f26888',
-        ADDRESSES.ethereum.USDC,
-        ADDRESSES.ethereum.WBTC,
-        ADDRESSES.ethereum.UNI,
-        ADDRESSES.ethereum.DAI,
-      ],
-      owners: ['0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B', '0x2775b1c75658Be0F640272CCb8c72ac986009e38', '0x6d903f6003cca6255d85cca4d3b5e5146dc33925'],
-      ownTokens: ['0xc00e94Cb662C3520282E6f5717214004A7f26888'],
-    },
-  },
   'treasury/cream-finance': {
     ethereum: {
       tokens: [
@@ -1967,6 +2098,29 @@ const configs = {
       ownTokens: ['0xE1da44C0dA55B075aE8E2e4b6986AdC76Ac77d73'],
     },
   },
+  'treasury/escapehub': {
+    solana: {
+      owners: [
+        '4grHVxs1ja1aRMZ7kvGKs5cPbkbLjJYr9eTE7uuJGyhf',
+        '73CzwRjyUiANeLFKWwTqwgGmQrafiW7DiaJDyy7cvf4T',
+        '3erpBQDik1HfHjcUFZvk1pwpeYEo3pspeAjkDXf7ZsKD',
+        '9JUq2gJ23qBsfDWJ4SuSHjQyy4iMejYnv5CUScDsKdiK',
+        '3RvCQ7CimppEa3Vh3eT8cWVTZ3wrcXxxzdYB2oSLLQEo',
+        'BFZmmrBpStJhd73f8eAK6kKHCENcRbrfeFXjudBjzG5z',
+        '3HXixFEArKq9bkT12eESU2Qvi2AYpFbu5hUbwN8VKNcv',
+        '8ZniFaHPUyAEGC2ca8E29sBzHCKZkNLEU1cx2PMWyRLX',
+      ],
+      tokens: [ADDRESSES.solana.SOL],
+    },
+    base: {
+      owners: ['0x1f4E1154f549a1CA1E6f4C7fd2908fC7BF4C76Cd'],
+      tokens: [nullAddress, ADDRESSES.base.WETH],
+    },
+    robinhood: {
+      owners: ['0x1f4E1154f549a1CA1E6f4C7fd2908fC7BF4C76Cd'],
+      tokens: [nullAddress, ADDRESSES.robinhood.WETH],
+    },
+  },
   'treasury/ether': {
     optimism: {
       tokens: [
@@ -1997,6 +2151,22 @@ const configs = {
         ADDRESSES.ethereum.WETH,
       ],
       owners: ['0xde0b295669a9fd93d5f28d9ec85e40f4cb697bae', '0x9fC3dc011b461664c835F2527fffb1169b3C213e'],
+    },
+  },
+  // addresses ether.fi publishes: the Treasury allocation wallets (etherfi.gitbook.io/gov/ethfi-allocations),
+  // the Foundation wallet (etherfi.gitbook.io/gov/ethfi-buyback-program) and the core protocol Treasury
+  // (etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts)
+  'treasury/etherfi': {
+    ethereum: {
+      owners: [
+        '0x7D4bBE471369a066186c18bAF33622796A08d5Cd', // Treasury allocation (Ecosystem Fund)
+        '0x7A6A41F353B3002751d94118aA7f4935dA39bB53', // Treasury allocation (Ecosystem Fund)
+        '0x5f0E7A424d306e9E310be4f5Bb347216e473Ae55', // Treasury allocation (Ecosystem Fund)
+        '0xD022d6bb8B6C1C357ec77D930Dc6A0aD40FFC90b', // Treasury allocation (Ecosystem Fund)
+        '0x2f5301a3D59388c509C65f8698f521377D41Fd0F', // Foundation wallet, runs the ETHFI buybacks
+        '0x0c83EAe1FE72c390A02E426572854931EefF93BA', // core protocol Treasury, receives protocol fees
+      ],
+      ownTokens: ['0xFe0c30065B384F05761f15d0CC899D4F9F9Cc0eB'], // ETHFI
     },
   },
   'treasury/ethglobal': {
@@ -2963,7 +3133,8 @@ const configs = {
         ADDRESSES.base.AERO, // AERO
       ],
       solidlyVeNfts: [
-        { baseToken: ADDRESSES.base.AERO, veNft: "0xeBf418Fe2512e7E6bd9b87a8F0f294aCDC67e6B4" },// veVelo
+        { baseToken: ADDRESSES.base.AERO, veNft: "0xeBf418Fe2512e7E6bd9b87a8F0f294aCDC67e6B4" },// veAERO
+        sAERO,
       ],
       owners: ['0x586CF50c2874f3e3997660c0FD0996B090FB9764'],
       ownTokens: [],
@@ -3127,6 +3298,18 @@ const configs = {
       owners: ['0x02944e3fb72aa13095d7cebd8389fc74bec8e48e', '0xd012A9C8159b0E7325448eD30B1499FddDAc0F40']
     }
   },
+  'treasury/jito': {
+    solana: {
+      owners: [
+        // JTO DAO native treasury PDA (github.com/jito-foundation/jto-proposal-verifier README), also the JitoSOL fee recipient
+        '5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF',
+        // DAO-funded Foundation multisigs: the incentive budget (JIP-13) and the bug bounty fund (JIP-5)
+        '8sjM83a4u2M8YZYshLGKzYxh1VHFfbgtaytwaoEg4bUJ',
+        'GX9tT4x7bVbGMbvFWNnfsQdo5dkoouPjGoUWN9da8B2C',
+      ],
+      ownTokens: ['jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL'], // JTO
+    },
+  },
   'treasury/jonesdao': {
     arbitrum: {
       tokens: [
@@ -3175,7 +3358,9 @@ const configs = {
   },
   'treasury/k2-lend': {
     stellar: {
+      // the treasury is a Soroban contract, it holds the reserve tokens (PYUSD, SolvBTC, USDC, XLM token contracts)
       owners: ['CCQ4J5VLQHM2ORP4K7GBVAJJPK5SGG23DH4RD7QEHAZDHTN7JNESNXKZ'],
+      tokens: ['CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2', 'CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN', 'CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75', 'CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA'],
     },
   },
   'treasury/k9finance': {
@@ -3188,6 +3373,25 @@ const configs = {
       tokens: [nullAddress, ADDRESSES.shibarium.BONE_5],
       owners: ['0x5C3d21D406226F17a06510F1CB9157BD9e751416'],
       ownTokens: ["0x91fbB2503AC69702061f1AC6885759Fc853e6EaE"]
+    },
+  },
+  'treasury/kalos': {
+    elysium: {
+      owners: [
+        '0xcA105395094Ceb27e6AfdA492c6379cBF468CDb8', // revenue splitter
+        '0xca10595e1F7a722ed80A6BEc7Ac27d183F3C541C', // Treasury vault
+        '0xCA1058B5339e97cE75AB2885A56570Ecb2F54881', // Team vault
+        '0xcA10538C4e513512cf1a222A2e00cF720b9CA9Cc', // Rewards vault
+        '0xCA105Dd42d1563889D4eF0905Fdf91E97517Df46', // Liquidity vault
+      ],
+      tokens: [
+        nullAddress,
+        ADDRESSES.elysium.WHYPE,
+        ADDRESSES.elysium.USDC,
+        ADDRESSES.elysium.USDT0,
+        ADDRESSES.elysium.kHYPE,
+        '0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0', // KNTQ
+      ],
     },
   },
   'treasury/kayen-finance': {
@@ -3302,6 +3506,7 @@ const configs = {
       ],
       solidlyVeNfts: [
         { baseToken: ADDRESSES.base.AERO, veNft: '0xebf418fe2512e7e6bd9b87a8f0f294acdc67e6b4' },
+        sAERO,
       ],
       owners: ['0xa79cd47655156b299762dfe92a67980805ce5a31'],
       ownTokens: ['0xdcefd8c8fcc492630b943abcab3429f12ea9fea2'],
@@ -3470,7 +3675,11 @@ const configs = {
         '0x232FB065D9d24c34708eeDbF03724f2e95ABE768',//SHEESHA
         '0x0d02755a5700414B26FF040e1dE35D337DF56218' //BEND
       ],
-      owners: ['0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c', '0xd65Fa54F8DF43064dfd8dDF223A446fc638800A9'],
+      owners: [
+        '0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c',
+        '0xd65Fa54F8DF43064dfd8dDF223A446fc638800A9',
+        '0x8B3f33234ABD88493c0Cd28De33D583B70beDe35', // Lido DAO Insurance Fund
+      ],
       ownTokens: [ADDRESSES.ethereum.LIDO],
     },
     solana: {
@@ -3720,7 +3929,10 @@ const configs = {
         "0xa9466EaBd096449d650D5AEB0dD3dA6F52FD0B19",
         "0xd6d4Bcde6c816F17889f1Dd3000aF0261B03a196"
       ],
-      ownTokens: ["0x33349b282065b0284d756f0577fb39c158f935e6"],
+      ownTokens: [
+        "0x33349b282065b0284d756f0577fb39c158f935e6", // MPL
+        "0x643C4E15d7d62Ad0aBeC4a9BD4b001aA3Ef52d66", // SYRUP, replaced MPL
+      ],
     },
   },
   'treasury/marinade': {
@@ -4046,7 +4258,10 @@ const configs = {
   'treasury/morpho': {
     ethereum: {
       owners: ['0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa'],
-      ownTokens: ['0x58D97B57BB95320F9a05dC918Aef65434969c2B2'],
+      ownTokens: [
+        '0x58D97B57BB95320F9a05dC918Aef65434969c2B2', // MORPHO
+        '0x9994E35Db50125E0DF82e4c2dde62496CE330999', // legacy MORPHO
+      ],
     },
     base: {
       owners: ['0xcba28b38103307ec8da98377fff9816c164f9afa'],
@@ -4200,6 +4415,14 @@ const configs = {
       owners: ['0xDD85F4AfDE114dc7c480b012Feaa83152a0C0D09'], // pool treasury(), receives swept protocol fees
       tokens: [nullAddress, ADDRESSES.avax.USDC, ADDRESSES.avax.USDt],
     },
+    arbitrum: {
+      owners: ['0xDD85F4AfDE114dc7c480b012Feaa83152a0C0D09'], // pool treasury(), receives swept protocol fees
+      tokens: [nullAddress, ADDRESSES.arbitrum.USDC_CIRCLE, ADDRESSES.arbitrum.USDT],
+    },
+    monad: {
+      owners: ['0xDD85F4AfDE114dc7c480b012Feaa83152a0C0D09'], // pool treasury(), receives swept protocol fees
+      tokens: [nullAddress, ADDRESSES.monad.USDC, ADDRESSES.monad.USDT],
+    },
     solana: {
       owners: [
         'GRbpmTbmDeGn8BXHXb1jfEeUT6sGAt7Da44YpWxCS8nr', // ops wallet
@@ -4347,6 +4570,18 @@ const configs = {
       ownTokens: [],
     },
   },
+  // wallets from docs.orca.so/governance/treasury. Left out: the Climate Fund (DrhE25wu..., set aside
+  // for donations), the undistributed fee account (CTgympSD...) and the initial ORCA source wallet (GjKxauMr...)
+  'treasury/orca': {
+    solana: {
+      owners: [
+        'DWo8SNtdBDuebAEeVDf7cWBQ6DUvoDbS7K4QTrQvYS1S', // Fee Treasury, most of its SOL is in stake accounts
+        'GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV', // Community ORCA Treasury
+      ],
+      includeStakedSol: true,
+      ownTokens: ['orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE'], // ORCA
+    },
+  },
   'treasury/ovr': {
     ethereum: {
       owners: ['0x8c19cF0135852BA688643F57d56Be72bB898c411'],
@@ -4450,6 +4685,18 @@ const configs = {
       tokens: [nullAddress, ADDRESSES.tombchain.FTM],
       owners: ['0x680b96DDC962349f59F54FfBDe2696652669ED60'],
       ownTokens: [],
+    },
+  },
+  // Safes Pendle names in its docs (docs.pendle.finance, Tokenomics). Left out: the Team multisig
+  // 0x918cf6b1... (fully vested team allocation), the fee wallets (80% of fees go to buybacks for
+  // sPENDLE holders), and vePENDLE / sPENDLE / the buyback contract (user funds)
+  'treasury/pendle': {
+    ethereum: {
+      owners: [
+        '0x399be606db281a054e359eb709df9f21e922ec9a', // Ecosystem Fund
+        '0x8119ec16f0573b7dac7c0cb94eb504fb32456ee1', // Governance multisig
+      ],
+      ownTokens: ['0x808507121b80c02388fad14726482e061b8da827'], // PENDLE
     },
   },
   'treasury/perion': {
@@ -4937,6 +5184,15 @@ const configs = {
       owner: '0x0a39701e5D5BB5A6146aEEba66638297D0947f04'
     }
   },
+  'treasury/raydium': {
+    solana: {
+      owners: [
+        'GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ', // protocol multisig, owns the CLMM/CPMM USDC treasury and pool-creation fee accounts
+        'DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz', // RAY buyback holding
+      ],
+      ownTokens: ['4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R'],
+    },
+  },
   'treasury/rarible': {
     ethereum: {
       tokens: [
@@ -4949,6 +5205,16 @@ const configs = {
       ],
       owners: ['0xFDfF6b56CcE39482032b27140252FF4F16432785', '0x1cf0dF2A5A20Cd61d68d4489eEBbf85b8d39e18a'],
       ownTokens: ['0xFca59Cd816aB1eaD66534D82bc21E7515cE441CF'],
+    },
+  },
+  'treasury/realize': {
+    solana: {
+      // Revenue Router legs the protocol keeps: buyback vault (40%), operations and security (15%), Builder Rewards (5%)
+      owners: [
+        '5YkYBwNEYZ6dGpLRLetYjcBcanwMB5QbR2mQmEyt1EGp',
+        'Ec72a1cXtLWf4BdMmzStGZkip7hAieZ4J38ZVvBnUMee',
+        'ABjqEqWP3Pvtnzo2VZXTQRC4zTUCwy2FHutZ8ksDMbdk',
+      ],
     },
   },
   'treasury/realms': {
@@ -5152,7 +5418,7 @@ const configs = {
       tokens: [
         nullAddress,
         '0xb4444468e444f89e1c2CAc2F1D3ee7e336cBD1f5',
-        ADDRESSES.sonic.USDC_e,
+        ADDRESSES.ethereum.USDC,
         ADDRESSES.sonic.scUSD,
       ],
       owners: ['0x0E43DF9F40Cc6eEd3eC70ea41D6F34329fE75986'],
@@ -5341,6 +5607,20 @@ const configs = {
       ownTokens: ['0x0110B0c3391584Ba24Dbf8017Bf462e9f78A6d9F'],
     },
   },
+  // Squads vaults and Strategic Reserve wallets Sanctum lists on investors.sanctum.so (data/treasury.json, data/cloud.json).
+  // Left out: the Magna vesting contract How2rJVQ... (team and investor vesting)
+  'treasury/sanctum': {
+    solana: {
+      owners: [
+        '8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv', // Squads v4 vault A
+        'EeQmNqm1RcQnee8LTyx6ccVG9FnR8TezQuw2JXq2LC1T', // Squads v3 vault
+        '8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk', // Squads v4 vault B, Strategic Reserve wallet 1
+        'DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1', // Strategic Reserve wallet 2
+      ],
+      ownTokens: ['CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu'], // SANC (formerly CLOUD)
+      blacklistedTokens: ['mcCLDanVw8RtbmzyCVpVx29xiGuRyN4mTpN3rZXRdxq'], // unidentified token with a live mint authority, not part of the treasury Sanctum reports
+    },
+  },
   'treasury/sandclock': {
     ethereum: {
       tokens: [
@@ -5436,7 +5716,12 @@ const configs = {
   },
   'treasury/spark': {
     ethereum: {
-      owners: ['0x3300f198988e4c9c63f75df86de36421f06af8c4'],
+      owners: [
+        '0x3300f198988e4c9c63f75df86de36421f06af8c4', // SPARK_PROXY
+        '0x92e4629a4510AF5819d7D1601464C233599fF5ec', // SPARK_FOUNDATION_MULTISIG
+        '0xEabCb8C0346Ac072437362f1692706BA5768A911', // SPARK_ASSET_FOUNDATION_MULTISIG
+        '0x089693eD9d9a5AC907Bd1a1565867646FFaabCd6', // SPARK_MID_TERM_TREASURY_MULTISIG
+      ],
       ownTokens: ['0xc20059e0317DE91738d13af027DfC4a50781b066'],
     },
   },
@@ -6729,6 +7014,13 @@ const configs = {
         nullAddress,
       ],
       owners: ["0x5be4fb908a43d61b1c8086fe62e39ae8ec483926"],
+    },
+  },
+  'treasury/quotrons': {
+    ink: {
+      // Buyback Safe and Growth Sink; the Growth Sink's LP vault shares are counted in the protocol's TVL
+      owners: ['0x79aF491d1B533A3fcD1c9ab009931aC95701F6ff', '0x73F5111EE91672c114923793C03B5c868d9C5E03'],
+      tokens: [nullAddress, ADDRESSES.ink.WETH, ADDRESSES.ink.USDT0, ADDRESSES.ink.USDC, '0xe343167631d89B6Ffc58B88d6b7fB0228795491D'], // + USDG
     },
   },
 }

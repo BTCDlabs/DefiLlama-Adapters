@@ -26,6 +26,16 @@ function uniV2ExportFn(chainConfigs, options = {}) {
 }
 
 const uniV2Configs = {
+  'peddleswap-v2': {
+    start: '2026-09-12',
+    methodology: 'Value of reserves in PeddleSwap V2 pools on Robinhood Chain, Base, Arc, Anubis, BNB Chain and Elysium, discovered from each factory. Uses the standard core-asset reserve valuation.',
+    robinhood: '0x5612aEAE68a31f5dD1fb995e2d47B795fEDe8779',
+    base: '0x0fC7E9BB0b2F84b33a16F6b985F8e99c4E104cd9',
+    arc: '0x4dcBA0BD291e68D9A3A64A8900C4A67Cd1B149d3',
+    anubi: '0x3ca4C9F740003bCd7fEbF5d4C7c2956E5860D803',
+    bsc: '0x0482B678A56c65Bb96Aa82576d8B50a178a35613',
+    elysium: '0x0482B678A56c65Bb96Aa82576d8B50a178a35613',
+  },
   'pentaswap': { pentagonchain: '0xC75C7E9352bC1475d7c308E65C0a21969DcEdEe7' },
   'bbbfi-swap-v2': {
     methodology: 'Value of reserves in BBBFi-owned V2 AMM pools on XDC and BSC, discovered from each factory. Uses the standard core-asset reserve valuation helper. Staked LP receipts are not added again; reward budgets and bridge reserves are excluded.',
@@ -93,9 +103,6 @@ const uniV2Configs = {
     arbitrum: '0xAf39606bec181887951Ab6912Ac7EA216Bd6E4B4',
     base: '0xAf39606bec181887951Ab6912Ac7EA216Bd6E4B4',
     bsc: '0xAf39606bec181887951Ab6912Ac7EA216Bd6E4B4',
-  },
-  'alienbase-area51': {
-    base: '0x2d5dd5fa7B8a1BFBDbB0916B42280208Ee6DE51e',
   },
   'allinxswap': {
     bsc: '0xB755953681f0b54f59336294f6758aE9e2E3aB5e',
@@ -217,7 +224,10 @@ const uniV2Configs = {
     ham: '0x7304e5751973113fA7c4FFf677871B926258f27e',
   },
   'bdex-v2': {
-    bot: '0x117115f3B72C8d1989178089A67D0C26f8EE0AA3',
+    _options: {
+      blacklistedPools: ['0xF513CAB4C84516b3bb47Ad9A28C9FB964a9F4737'], // USDT/SOLEN: single-wallet pool, the LP holds the whole SOLEN supply and made the only swap
+    },
+    bot:'0x117115f3B72C8d1989178089A67D0C26f8EE0AA3',
   },
   'beam-swap': {
     beam: '0x662b526FB70EBB508962f3f61c9F735f687C8fA5',
@@ -1200,10 +1210,6 @@ const uniV2Configs = {
   'LizardExchange': {
     oasis: '0xefA6861931991CCE372c477a015619A21dfEBE8c',
   },
-  'lobsterswap': {
-    bsc: '0xF936CDe5138282eDC6370F9f5ac70d9a1AFC6F78',
-    ozone: '0xE6E64C926af9ABEc9D819f52c9572AB961CEF6C1',
-  },
   'lootswap': {
     hallmarks: [
       ['2022-06-23', "Horizon bridge Hack $100m"],
@@ -1387,6 +1393,7 @@ const uniV2Configs = {
       hasStablePools: true,
     },
     hyperliquid: '0x889fd0ada8453c7619cd7f11e9029a1f0848fdf5',
+    elysium: '0x8b3f6eb2C9BFBEE74CFc5372EB88A6353EA0a887',
   },
   'netswap': {
     metis: '0x70f51d68D16e8f9e418441280342BD43AC9Dff9f',
@@ -1940,6 +1947,11 @@ const uniV2Configs = {
   'spacefi-zksync': {
     era: '0x0700Fb51560CfC8F896B2c812499D17c5B0bF6A7',
   },
+  'spaceswap': {
+    methodology: 'TVL is the sum of getReserves() for every pair created by the SpaceSwap Uniswap V2 factory on Flare (0xa920d30743393Ea820f7fdB0399e57dB43B7B19B). FTSO LP rewards are held in a separate rewardReserve and are not included in trading reserves or TVL. The previous custom factory is retired and is not counted.',
+    misrepresentedTokens: true,
+    flare: '0xa920d30743393Ea820f7fdB0399e57dB43B7B19B',
+  },
   'sparkdex-v2': {
     flare: '0x16b619B04c961E8f4F06C10B42FDAbb328980A89',
   },
@@ -2471,7 +2483,20 @@ const uniV2Configs = {
     bsc: { factory: '0xa098751D407796d773032f5Cc219c3e6889fB893', staking: ["0x259C852834375864b65202375558AB11B2d330fd", "0x5badD826AeFa700446Fa6d784e6ff97eD6eeDca9", "0x1Da189c1BA3d718Cc431a2ed240a3753f89CD47A", "wbnb"] },
   },
   'alienbase': {
-    base: { factory: '0x3E84D913803b02A4a7f027165E8cA42C14C0FdE7', staking: [["0x52eaecac2402633d98b95213d0b473e069d86590", "0x365c6d588e8611125De3bEA5B9280C304FA54113"], "0x1dd2d631c92b1aCdFCDd51A0F7145A50130050C4"] },
+    methodology: 'Tokens in Alien Base V2 pairs. Staking is the ALB held by the esALB and govALB escrow contracts, plus legacy ALB still escrowed until migration closes.',
+    base: {
+      factory: '0x3E84D913803b02A4a7f027165E8cA42C14C0FdE7',
+      staking: {
+        __sumTokens: {
+          tokensAndOwners: [
+            ['0x1B23704e3f4bC7081FB00Cec582183e3fE43cEf7', '0x32D9F29170a023794025375Df6949f56844E4473'], // ALB in esALB
+            ['0x1B23704e3f4bC7081FB00Cec582183e3fE43cEf7', '0x7fdb2cBe3Dd946b6b4521D4a2CCE62296ec1441D'], // ALB in govALB
+            ['0x1dd2d631c92b1aCdFCDd51A0F7145A50130050C4', '0x365c6d588e8611125De3bEA5B9280C304FA54113'], // legacy esALB
+            ['0x1dd2d631c92b1aCdFCDd51A0F7145A50130050C4', '0x52eaeCAC2402633d98b95213d0b473E069D86590'], // legacy masterchef
+          ],
+        },
+      },
+    },
   },
   'alienfi': {
     arbitrum: { factory: '0xac9d019B7c8B7a4bbAC64b2Dbf6791ED672ba98B', staking: { tokensAndOwners: [['0x6740Acb82ac5C63A7ad2397ee1faed7c788F5f8c', '0xCf8D01c1a20dabcC025368607020473cCb119F5C']], lps: ['0xE145A5710Be68C3C9C50c5288909E813c5e92F4e'] } },
@@ -2779,6 +2804,7 @@ const uniV2Configs = {
     arbitrum: '0xADd32480630A16dfAcEe6eeFcB3ab2181449Dc3B',
     polygon: '0xA87c8308722237F6442Ef4762B7287afB84fB191',
     robinhood: '0x43B2Bf9f33036a02fC7A00935571c2A6b0108e66',
+    elysium: "0x088703700f4FA35BF9EABc8CDbCeAD3678432779",
   },
   'raphael': {
     misrepresentedTokens: true,
@@ -2958,6 +2984,7 @@ const uniV2Configs = {
     polygon_zkevm: ADDRESSES.shibarium.BONE_1,
   },
   'bcswap': {
+    deadFrom: '2026-10-29', // chain state  wiped
     bcypher: '0x927bf500361987b365f6d0ff38c1d45155f4975c',
   },
   'velox': {
@@ -3325,6 +3352,9 @@ const uniV2Configs = {
     morph: '0x174c4C03DfeA09682728A5959A253bf1F7C7766F',
   },
   'aerodrome-ignition': {
+    // 0xade65... is the Slipstream "Gauge Caps" CL factory, also counted by aerodrome-CL (Aerodrome Slipstream)
+    doublecounted: true,
+    methodology: 'Value of the tokens in all pools of the Aerodrome Slipstream Gauge Caps CL factory 0xaDe65c38CD4849aDBA595a4323a8C7DdfE89716a on Base. This is a general Slipstream factory that also holds non-Ignition pools, and Aerodrome Slipstream (aerodrome-CL) counts all of them, so this listing is marked as double counted.',
     base: {
       factory: '0xade65c38cd4849adba595a4323a8c7ddfe89716a', blacklistedTokens: [], fetchBalances: true, useDefaultCoreAssets: false,
       abis: { allPairsLength: 'uint256:allPoolsLength', allPairs: 'function allPools(uint) view returns (address)' },

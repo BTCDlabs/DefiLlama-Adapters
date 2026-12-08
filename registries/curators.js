@@ -32,6 +32,7 @@ const configs = {
             '0xb5e4576C2FAA16b0cC59D1A2f3366164844Ef9E0', // co-curator with tulip-capital
             '0x1E2aAaDcF528b9cC08F43d4fd7db488cE89F5741', // co-curator with tulip-capital
             '0x0bB2751a90fFF62e844b1521637DeD28F3f5046A', // co-curator with tulip-capital
+            '0xC30C60DE46dEc551B96326cBD05592C9245773ef', // Morpho V2: 9Summits Piku Ecosystem USDC
           ],
           erc4626: [
             '0x03D1eC0D01b659b89a87eAbb56e4AF5Cb6e14BFc', // Lagoon: 9Summits Flagship USDC
@@ -39,6 +40,9 @@ const configs = {
             '0xD0C4C9386F7509c44987F43136BE7d4349Ccddc9', // Lagoon: 9Summits Flagship EURC
             '0x7f35dEa44a192764aa50d50e5f0eCE1d5a8b0e45', // Lagoon: Flint USD
             '0xB09F761Cb13baCa8eC087Ac476647361b6314F98', // Lagoon: Flagship cbBTC, co-curated with Tulipa Capital
+            '0x5f9EfcC03b95609346798596494cF9dbaF176312', // Lagoon: Flint EUR
+            '0xD2386D8413C2eC4A761901dA14C74A98eBe5054B', // Lagoon: Flint USD (v2)
+            '0x4Ef75e307f7EDbf0462C679192C1FF7E911c389a', // Lagoon: f(x) Protocol - Leveraged ecosystem vault
           ],
           turtleclub: [
             '0xa853d8f5f253468495c5a92d54a3fe6cca2aa26b',
@@ -50,6 +54,9 @@ const configs = {
         base: {
           morphoVaultOwners: [
             '0x23E6aecB76675462Ad8f2B31eC7C492060c2fAEF',
+          ],
+          erc4626: [
+            '0x370f89DdD85cA2aFcd2c891e67D10289D9d8D2D1', // Lagoon: Venice AI - Liquid wrapped sVVV
           ],
         },
         unichain: {
@@ -247,13 +254,28 @@ const configs = {
       blockchains: {
         ethereum: {
           morpho: [
-            '0x5dc53a23AdC9f2Bed98de6F59F7F309a7c71FF2B',
-            '0xA2EAaD0D586cF9FD73bb2c09cF6A7E3e187D68cd',
-            '0x55C1B6e461a6334B567bAF0FEb5D728715446f05',
-            '0xBf29043164660C60A2a72Cd15FFe2304e87B6838',
-            '0x500aE64100D7DbDb640531085C2F5d40cDC8930D',
-            '0x3d5EcCb62974178236A768A7ef14D3ce468Fbe91',
-            '0xcf609F8327E68b42AF54F9D529b9f65d68038435',
+            '0x5dc53a23AdC9f2Bed98de6F59F7F309a7c71FF2B', // Wintermute USDC Prime
+            '0xA2EAaD0D586cF9FD73bb2c09cF6A7E3e187D68cd', // Wintermute USDC Select
+            '0x55C1B6e461a6334B567bAF0FEb5D728715446f05', // Pendle Ecosystem USDC
+            '0xBf29043164660C60A2a72Cd15FFe2304e87B6838', // Wintermute USDT Prime
+            '0x500aE64100D7DbDb640531085C2F5d40cDC8930D', // Wintermute USDT Select
+            '0x3d5EcCb62974178236A768A7ef14D3ce468Fbe91', // Wintermute Confidential WBTC
+            '0xcf609F8327E68b42AF54F9D529b9f65d68038435', // Pendle Ecosystem High Yield USDC
+          ],
+        },
+        base: {
+          morpho: [
+            '0x7d2dcd67245eC2b2f214c962e14DeB32a6Ca27Fe', // Wintermute USDC Select (Morpho V2)
+          ],
+          erc4626: [
+            '0x4855B2756910b7525d5b466292c394669eE74E7e', // Amazon SuperVault
+            '0xC63374bf46d7a9654A96B14A3Dc363C92B26d5a3', // Meta SuperVault
+            '0x7778192c7e2c22A27c63D63485699888148d5919', // Microsoft SuperVault
+            '0x301a1CEB684d62833101B373Ab6c395349B24033', // Apple SuperVault
+            '0x02b12a394f0A98b80E53d85F6831041932F1b621', // SpaceX SuperVault
+            '0xaF0EdF09eC7f9357292F6bc6445a09Aa84a31FA7', // Tesla SuperVault
+            '0x363600AC7173e8D91BcfEe68D711bb93E992c110', // Alphabet SuperVault
+            '0xC441A2cc3a528B6312740448a70cC4D40F4d7BfC', // NVIDIA SuperVault
           ],
         },
       },
@@ -416,6 +438,7 @@ const configs = {
             '0x30988479C2E6a03E7fB65138b94762D41a733458',
             '0x829A13850b684A575C0580a83322890e19c5eFaa',
             '0x40DdCcAC38E4F6f2cB802c09F0a08f39d3dCb48F', // Morpho V2 Noon Ecosystem Vault: owner at creation
+            '0xf9AC70A7D10F92e6Cc6d98837e0D9656C1eC459F', // Morpho V2 Solana and Tokenized Stocks vaults: owner at creation
           ],
           eulerVaultOwners: [
             '0xb3CF59A5f12cA319861376C5e63Eef4790a42B44',
@@ -479,6 +502,12 @@ const configs = {
         arbitrum: {
           morphoVaultOwners: [
             '0x30988479C2E6a03E7fB65138b94762D41a733458',
+            '0xf9AC70A7D10F92e6Cc6d98837e0D9656C1eC459F', // Morpho V2 Core USDG: owner at creation
+          ],
+        },
+        arc: {
+          morpho: [
+            '0xd45C268Ef9850a00D51d7c05C0aF17fdAd309060', // Morpho V2 Clearstar Core USDC
           ],
         },
         hemi: {
@@ -510,9 +539,6 @@ const configs = {
     },
     _meta: {
       timetravel: false, // starknet doesn't support historical queries
-      hallmarks: [
-        ['2026-02-10', "Start tracking Vesu V2 vaults on Starknet"],
-      ],
       hallmarks: [
         ['2026-02-10', "Start tracking Vesu V2 vaults on Starknet"],
       ],
@@ -552,7 +578,7 @@ const configs = {
   },
   "damm-capital": {
     config: {
-      methodology: 'Counts assets in DAMM Capital flagship funds. Internal DAMMethAlgo and DAMMbtcAlgo execution vehicles are excluded because their assets are already represented in the flagship funds.',
+      methodology: 'Counts assets in DAMM Capital flagship funds and in the Morpho vault it curates. Internal DAMMethAlgo and DAMMbtcAlgo execution vehicles are excluded because their assets are already represented in the flagship funds.',
       blockchains: {
         ethereum: {
           erc4626: [
@@ -563,6 +589,9 @@ const configs = {
         arbitrum: {
           erc4626: [
             '0xe5d6eb448ac5a762c1ebe8cd1692b9cd08025176', // DAMMstable
+          ],
+          morpho: [
+            '0x9Dd3F844747AB78d616BF76DB92756E17A064aDD', // ARGt Prime (Morpho V2); curator "DAMM Capital" per api.morpho.org
           ],
         },
       },
@@ -683,6 +712,16 @@ const configs = {
             '0x389abDf4355e0cF4f19298179991705a98f21c18', // Galaxy EURC (Morpho V2); curator "Galaxy Curation" per api.morpho.org
           ],
         },
+        stable: {
+          morpho: [
+            '0x8c3250F028a2C8D29319eb3Ee3214b90462394ba', // StableEarn Prime PYUSD (Morpho V2); curator "Galaxy Curation" per api.morpho.org
+          ],
+        },
+        robinhood: {
+          morpho: [
+            '0xd0dACE70434fF7567b108B5a8c2a36C150C830FE', // Galaxy USDG RH Stock Tokens (Morpho V2); curator "Galaxy Curation" per api.morpho.org
+          ],
+        },
       },
     },
   },
@@ -695,6 +734,7 @@ const configs = {
           erc4626: [
             // Lagoon
             "0xdae854d0896ad2fee335689a3f7b4a95fd1a3e46", // Lagoon - Gami USDC
+            "0x9ff1883ec71d6f6990cb50575cce8ee83f9b8fed", // Lagoon - Gami USDC High Yield (ghUSDC)
             "0x33e1339567c183fbadcb43f72d11c47229d468ab", // Lagoon - Gami Stake DAO USDC
             "0x57e6824a8b15b709cefb4ccef644ba1349057e77", // Lagoon - xBTCY (cbBTC)
             "0x2a676c2744421b4fae65ce86b47adacb620047d4", // Lagoon - Gami hemiBTC
@@ -995,6 +1035,7 @@ const configs = {
           morphoVaultOwners: [
             '0x46BA7bCD764a692208781B0Fdc642E272ee597bC',
             '0xE86399fE6d7007FdEcb08A2ee1434Ee677a04433',
+            '0x289450B989788b4CFdeC68E8716f3f9fc236990B', // Re7 Confidential Ondo USDC V2 initial owner
           ],
           morpho: [
             '0x5E2339BCb89B42782CEE454B46C7C6f88c0E4f83', // Aerie x Plume USDC Core (Morpho V2)
@@ -1022,16 +1063,24 @@ const configs = {
           symbiotic: [
             '0x35E44d92E8F738A272Bddbae53d1Dc9490e75Fe7',
           ],
+          midasTokens: [
+            '0x87c9053c819bb28e0d73d33059e1b3da80afb0cf', // Midas mRe7YIELD
+            '0x9fb442d6b612a6dcd2acc67bb53771ef1d9f661a', // Midas mRe7BTC
+          ],
         },
         base: {
           morphoVaultOwners: [
             '0xD8B0F4e54a8dac04E0A57392f5A630cEdb99C940',
             '0xE5EAE3770750dC9E9eA5FB1B1d81A0f9C6c3369c', // Re7 USDC V2 initial owner
+            '0x289450B989788b4CFdeC68E8716f3f9fc236990B', // Re7 Venice ecosystem USDC V2 initial owner
           ],
         },
         optimism: {
           morphoVaultOwners: [
             '0xf86199f0D9F126CB548f4bc1756b6833121E132C', // Re7 WETH V2 initial owner
+          ],
+          midasTokens: [
+            '0xe7ba07519dfa06e60059563f484d6090dedf21b3', // Midas mRe7ETH
           ],
         },
         sonic: {
@@ -1109,6 +1158,9 @@ const configs = {
           eulerVaultOwners: [
             '0xE5EAE3770750dC9E9eA5FB1B1d81A0f9C6c3369c',
           ],
+          midasTokens: [
+            '0x0a72ed3c34352ab2dd912b30f2252638c873d6f0', // Midas mRe7YIELD
+          ],
         },
         linea: {
           eulerVaultOwners: [
@@ -1125,14 +1177,20 @@ const configs = {
             '0xabb75DcDAC72ff9a4a3603119B1e6d060f212ECA', // Aerie x Plume USDC Core (Morpho V2)
           ],
         },
+        etlk: {
+          midasTokens: [
+            '0x733d504435a49fc8c4e9759e756c2846c92f0160', // Midas mRe7YIELD
+          ],
+        },
+        solana: {
+          kaminoLendVaults: [
+            'HJFEPRRRLBfJBfSJaC69r3nMYskViL9Yy1QLLAqjvnW', // Plume x Re7 USDC
+          ],
+        },
       }
     },
     _meta: {
       timetravel: false, // starknet doesn't support historical queries
-      hallmarks: [
-        ['2025-06-01', "Start tracking Vesu V1 vaults on Starknet"],
-        ['2026-02-10', "Start tracking Vesu V2 vaults on Starknet"],
-      ],
       hallmarks: [
         ['2025-06-01', "Start tracking Vesu V1 vaults on Starknet"],
         ['2026-02-10', "Start tracking Vesu V2 vaults on Starknet"],
@@ -1173,6 +1231,20 @@ const configs = {
           ],
         },
       }
+    },
+  },
+  "sigma-labs": {
+    config: {
+      methodology: 'Counts the settled NAV (totalAssets) of the Lagoon vaults curated by σ-Labs on Ethereum: Cross-chain USDC Lending (sigmaUSDC), stETH Redemption Carry (rcETH) and Stablecoin Market Making (sigmaLPP). sigmaUSDC lends part of its USDC on other chains and its whole NAV is counted on Ethereum, where the vault lives. Also counted under Lagoon.',
+      blockchains: {
+        ethereum: {
+          erc4626: [
+            '0xF02030AB0d7385CE4CC2f7F64b7B44430fB44c89', // Lagoon: Cross-chain USDC Lending (sigmaUSDC)
+            '0x2746f31096f23670Caf4043f8b30D8D02405a257', // Lagoon: stETH Redemption Carry (rcETH)
+            '0x8595f5eE036e1F7C4f3ca66327Ba5f38C21cb7Fb', // Lagoon: Stablecoin Market Making (sigmaLPP)
+          ],
+        },
+      },
     },
   },
   "singularv": {
@@ -1237,6 +1309,7 @@ const configs = {
         ethereum: {
           morphoVaultOwners: [
             '0xB0552b6860CE5C0202976Db056b5e3Cc4f9CC765', // Stake DAO governance : frxUSD v1/v2
+            '0x52ea58f4FC3CEd48fa18E909226c1f8A0EF887DC', // Stake DAO deployer (Morpho V2)
           ],
           morpho: [
             '0x13AA4f80AD5F06cE4f1A3a3cA58C37059F0EE4c5', // Stake DAO USDC v1
@@ -1407,6 +1480,13 @@ const configs = {
             '0xbeef0016cb2Fd5C352ea7CA08a9f54739DFa7298', // Steakhouse Prime USDC
             '0xbeef0007d5A04246F5382957035Df34f7e82102e', // Steakhouse Prime USDC
             '0xbeef00be37BdE921BAE06fad223125BAB16c41D1', // Steakhouse Prime EURC
+            '0xbeeff419ECc98763045E0A26490b62aDfb9103C1', // Steakhouse High Yield USDC (Morpho V2)
+          ],
+        },
+        xlayer: {
+          morpho: [
+            '0xbEEFf8a9057E146E38a1853bdf2c5528184F2Ad4', // Steakhouse USDC
+            '0xBeeFf2E26d8181CA5711741d7AFc780304825BD0', // Steakhouse USDC
           ],
         },
         solana: {
@@ -1493,11 +1573,18 @@ const configs = {
             '0x7054b25D47b9342dA3517AD41A4BD083De8D3f70',
             '0x7d07BFdd01422D7b655B333157eB551B9712dCd8',
           ],
+          excludedVaults: [
+            '0x138c289Bb8b855CF271305C8bcf91DC31Ba30194', // Stream xUSD, collapsed Nov 2025
+          ],
         },
         ethereum: {
           eulerVaultOwners: [
             '0x7054b25D47b9342dA3517AD41A4BD083De8D3f70',
             '0x7d07BFdd01422D7b655B333157eB551B9712dCd8',
+          ],
+          excludedVaults: [
+            '0xf1BA8c5Ca5aB011d06f31e64DaD313d204aCb9Eb', // Stream xUSD, price flaps 1.27 / 0.01
+            '0x0f080Bf8Ba818001EcfB2f461708D8484323D0cE', // PT-xUSD-18DEC2025
           ],
         }
       }
@@ -1618,6 +1705,11 @@ const configs = {
     config: {
       methodology: 'Count all assets deposited in vaults curated by Unified Labs.',
       blockchains: {
+        base: {
+          morpho: [
+            '0xb88A0269C0b7E665F15DE46F634e02cE81E361c9', // SoSoValue x Unified Labs USDC (Morpho V2); curator "Unified Labs" per api.morpho.org
+          ],
+        },
         monad: {
           morphoVaultOwners: [
             '0x75B3C335B85C931B1eE7BEeB3c0e40429F002373',

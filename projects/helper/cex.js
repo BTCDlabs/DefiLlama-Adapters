@@ -305,7 +305,7 @@ const defaultTokens = {
     ADDRESSES.arbitrum.USDC, // USDC
     ADDRESSES.arbitrum.USDT, // USDT
     ADDRESSES.arbitrum.DAI, // DAI
-    ADDRESSES.arbitrum.aidoge, //aidoge
+    '0x09e18590e8f76b6cf471b3cd75fe1a1a9d2b2c2b', //aidoge
     // '0x088cd8f5ef3652623c22d48b1605dcfe860cd704', //vela
     ADDRESSES.arbitrum.LPT, //lpt
     '0x51fc0f6660482ea73330e414efd7808811a57fa2', //premia
@@ -537,6 +537,7 @@ const defaultTokens = {
     nullAddress,
     ADDRESSES.robinhood.PONS, // PONS
     ADDRESSES.robinhood.CASHCAT, // CASHCAT
+    ADDRESSES.robinhood.USDG, // USDG
   ],
 }
 
@@ -591,7 +592,9 @@ function cexExports(config) {
           console.log(`Adding ${binanceTokensOnChain.length} Binance tokens on ${chain} to the token list.`)
           tokens = [...(options.tokens ?? []), ...binanceTokensOnChain]
         }
-        const runtimeOptions = { ...options, owners, tokens, permitFailure: true } // while filling historical data, some tokens may not exist on the chain yet, so we permit failure
+        // while filling historical data, some tokens may not exist on the chain yet, so we permit failure
+        // not on tron: its rpc rejects whole batches (cpu timeout / rate limit) and permitFailure would turn that into zero balances
+        const runtimeOptions = { ...options, owners, tokens, permitFailure: chain !== 'tron' }
         if (chain === 'solana') runtimeOptions.solOwners = owners
         // hyperliquid owners hold funds both on HyperEVM (summed above) and on HyperCore
         // (spot + perp margin), which no on-chain lookup sees
@@ -606,7 +609,7 @@ function cexExports(config) {
       exportObj[chain].ownTokens = async (api) => {
         let owners = typeof options.owners === 'function' ? await options.owners(api) : options.owners
         if (!owners) owners = [...new Set(tokensAndOwners.map(([, owner]) => owner))]
-        return sumTokensExport({ chain, owners, tokens: ownTokens, permitFailure: true })(api)
+        return sumTokensExport({ chain, owners, tokens: ownTokens, permitFailure: chain !== 'tron' })(api)
       }
     }
   })

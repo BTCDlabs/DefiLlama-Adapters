@@ -22,11 +22,26 @@ module.exports = {
     "kava": { "owner": "0x61F91266F6abEA61447E00EB781A3c38a3D1b925", "tokens": [ADDRESSES.null, "0xfa9343c3897324496a05fc75abed6bac29f8a40f"] },
     "theta": { "owner": "0x6e4c614da85DD861e08f84706742239dBA892Df1", "tokens": [ADDRESSES.null] },
   },
-  "ada-harvest": {
+"ada-harvest": {
     // Vault funds may later be deployed into Minswap/Liqwid, which have their own adapters
     "doublecounted": true,
     "methodology": "Counts only the ADA (lovelace) locked in the ADA Harvest PlutusV3 vault contract. Non-ADA assets are excluded. The vault earns flash loan fees and ADA staking rewards.",
     "cardano": { "scripts": ["addr1z9mhqtrnwpc76frp2xtgtfyt4lwzzdfwsye0uh335kycu4sgucktr6zta3rtuqlqam4395sry3vl5c7ss08m50qtnj6s5usxpa"], "tokens": ["lovelace"] },
+  },
+  "aliora-vault": {
+    "methodology": "Tracks on-chain USDC reserve buffers and Aave V3 BSC yield-bearing aUSDC reserves held across Aliora Vault Protocol BEP-20 strategy vaults (ALOR, MAG7, BOIL) on BNB Smart Chain.",
+    doublecounted: true,
+    "bsc": {
+      "owners": [
+        "0xef084929164d10842635d2b29c8a6b421b0d521e",
+        "0xc250211F1AF3de5C6486903B004F679b0aCa9334",
+        "0xc555a815E3864b7b75997A607062714746eA4F04"
+      ],
+      "tokens": [
+        ADDRESSES.bsc.USDC,
+        "0x00901a076785e0906d1028c7d6372d247bec7d61"
+      ]
+    },
   },
   "alyx-finance": {
     "misrepresentedTokens": true,
@@ -90,7 +105,8 @@ module.exports = {
       [ADDRESSES.ethereum.WBTC, "0x2c01390E10e44C968B73A7BcFF7E4b4F50ba76Ed"],
     ] },
     // 2026-10-10 the bridge moved its 110 BTC from the first address to the second, via 11 x 10 BTC hops
-    "bitcoin": { "owners": ["bc1pl7grnght2uhp75wm03djde5a56syp06ssdjf7ucm4wkq0tetpqas5e20e9", "bc1pclvn3v74l2u8kmw5z9dqcr3ahq54ka74cx4tv8vv2khra7n0ta0qxkrkyv"] },
+    // 2026-11-24 it moved them again, from the second address to the third, the same way
+    "bitcoin": { "owners": ["bc1pl7grnght2uhp75wm03djde5a56syp06ssdjf7ucm4wkq0tetpqas5e20e9", "bc1pclvn3v74l2u8kmw5z9dqcr3ahq54ka74cx4tv8vv2khra7n0ta0qxkrkyv", "bc1p3z2uzu2uuhupu72qwp9eszfmx4u6yhyle406ly0xgwerezkn6yyqq9zsxv"] },
   },
   "darkness": {
     "cronos": {
@@ -326,11 +342,6 @@ module.exports = {
     "methodology": "TVL is the tGBP reserve held by the Ethereum wstGBP contract. wstGBP is a non-rebasing token whose redemption value accrues through an oracle-updated NAV: minting deposits tGBP, while redeeming burns wstGBP and pays tGBP at NAV less the configured redemption fee. Canonically bridged wstGBP on L2s and sidechains is excluded because the corresponding Ethereum wstGBP is locked in bridge escrow and remains backed by the same tGBP reserve.",
     "start": "2026-04-10",
     "ethereum": { "owner": "0x57C3571f10767E49C9d7b60feb6c67804783B7aE", "tokens": ["0x27f6c8289550fCE67f6B50BeD1F519966aFE5287"] },
-  },
-  "zk-money": {
-    "start": "2026-09-25",
-    "methodology": "TVL is the DAI held in zk.money's Ethereum portal, which backs private DAI balances on Aztec. USDC and USDT deposits are swapped to DAI before entering the portal.",
-    "ethereum": { "owner": "0xdf410ad448A0f7165181FBdB32f8896f4a0d9449", "tokens": [ADDRESSES.ethereum.DAI] },
   },
   "aeva-bridge": {
     "methodology": "TVL counts the USDG locked in the Aeva bridge's Hyperlane collateral router on Robinhood Chain, which backs aeUSD on Aeva Mainnet. $AEVA locked in the AEVA router is Aeva's own token and is counted under staking.",
@@ -768,15 +779,26 @@ module.exports = {
       ]
     },
     "arc": {
-      "owners": [
-        "0x4445AACaCC2dE174B77b37Eb27529ce0B36bC580",
-        "0x89103959Eef431bEa308027b8A5073c5ddc867A2"
-      ],
-      "tokens": [
-        ADDRESSES.arc.USDC,
-        ADDRESSES.arc.WETH,
-        ADDRESSES.arc.cirBTC
-      ]
+      "tvl": {
+        "owners": [
+          "0x4445AACaCC2dE174B77b37Eb27529ce0B36bC580",
+          "0x89103959Eef431bEa308027b8A5073c5ddc867A2"
+        ],
+        "tokens": [
+          ADDRESSES.arc.USDC,
+          ADDRESSES.arc.WETH,
+          ADDRESSES.arc.cirBTC
+        ]
+      },
+      "staking": {
+        "owners": [
+          "0x4445AACaCC2dE174B77b37Eb27529ce0B36bC580",
+          "0x89103959Eef431bEa308027b8A5073c5ddc867A2"
+        ],
+        "tokens": [
+          "0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38" // XTEN, Extended's own token
+        ]
+      }
     }
   },
   "Duality": {
@@ -1204,5 +1226,19 @@ module.exports = {
         [["0x3cabbe76ea8b4e7a2c0a69812cbe671800379ec8", "0xed57966f1566de1a90042d07403021ea52ad4724"], "0xf867baf89c435cea8d2938289924604bc95be3a2"],
       ]
     }
+  },
+  "defiance": {
+    "methodology": "TVL is the USDG held by the Defiance House, LP vault and redemption queue on Robinhood Chain: trader balances and open stakes in the House, plus the LP capital the vault has funded into the House to back trades.",
+    "start": "2026-10-24", // V2 contracts deployed at block 97066927
+    "robinhood": {
+      "tvl": {
+        "owners": [
+          "0x84fa704f41bdeedc2090fc0a21c4e5cca860c997", // DefianceHouse: trader cash, open stakes, LP capital funded from the vault
+          "0xf1e165d50fe333eb41c9e72947d9ffb233d4d069", // DefianceVault (dUSDG, ERC-4626): idle LP cash
+          "0x42c36ffa2df0bcbad5297a497a23a0df3dc1c242", // DefianceRedemptionQueue: cash set aside for LP exits
+        ],
+        "tokens": [ADDRESSES.robinhood.USDG],
+      },
+    },
   },
 }

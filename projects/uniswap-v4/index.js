@@ -31,8 +31,9 @@ const config = {
   wc: { factory: "0xb1860d529182ac3bc1f51fa2abd56662b7d13f33", fromBlock: 9111872 },
   ink: { factory: "0x360e68faccca8ca495c1b759fd9eee466db9fb32", fromBlock: 4580556 },
   celo: { factory: "0x288dc841a52fca2707c6947b3a777c5e56cd87bc", fromBlock: 43985163 },
-  hyperliquid: { factory: "0x12d4fd9c5dedd00ab8a0bce2cf0167bbf94b6b1f", fromBlock: 45998366 },
+  hyperliquid: { factory: "0x12d4fd9c5dedd00ab8a0bce2cf0167bbf94b6b1f", fromBlock: 45998366, useIndexerSql: true },
   linea: { factory: "0x248083fb965359d82b06c1f5322480dcfc1ad857", fromBlock: 28974969 },
+  elysium: { factory: "0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1", fromBlock: 256083, useIndexerSql: true },
   soneium: { factory: "0x360e68faccca8ca495c1b759fd9eee466db9fb32", fromBlock: 2473300, useIndexerSql: true },
   avax: { factory: "0x06380c0e0912312b5150364b9dc4542ba0dbbc85", fromBlock: 56195376, useIndexerSql: true },
   bsc: { factory: "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df", fromBlock: 45970610, useIndexerSql: true, blacklistedTokens: ['0xb4357054c3dA8D46eD642383F03139aC7f090343', '0x8145eb83744aac883b68ae34060bebb5031d8f5c',
@@ -71,6 +72,7 @@ const subgraphs = {
     '0xbc33b4d48f76d17a1800afcb730e8a6aaada7fe5', // vDOT was hacked
     '0x570b1533f6daa82814b25b62b5c7c4c55eb83947', // BOBO is mispriced
     '0x454f8c3f1fc79a98363db6104a20ac59a02a3133', // GPX: 99.9% of supply sits unsold in hook 0x4519e2b0, ~$516M phantom TVL
+    '0x9c1450eb79317fba40772e7db5911a3f4be2ff88', // USDB: ~353M one-sided vs <=$13M USDC, ~$355M phantom TVL
   ] },
 }
 

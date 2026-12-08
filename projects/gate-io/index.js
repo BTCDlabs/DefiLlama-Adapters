@@ -1,5 +1,5 @@
 const ADDRESSES = require('../helper/coreAssets.json')
-const { cexExports } = require("../helper/cex");
+const { cexExports, defaultTokens } = require("../helper/cex");
 const bitcoinAddressBook = require("../helper/bitcoin-book/index.js");
 const { mergeExports, getStakedEthTVL } = require("../helper/utils");
 const { cosmosStaked, suiStaked, aptosStaked, nearStaked, bittensorStaked, confluxStaked, cardanoStaked, algorandStaked, starknetStaked, aleoStaked, neo3Staked } = require("../helper/stakingHelper");
@@ -10,6 +10,13 @@ const { addThetaBalances } = require("../helper/chain/theta.js");
 
 const config = {
   "ethereum": {
+    tokens: [
+      ...defaultTokens.ethereum,
+      ADDRESSES.ethereum.sUSDe, // sUSDe (staked USDe)
+      '0xb98d4c97425d9908e66e53a6fdf673acca0be986', // ABT
+      '0xe7c6bf469e97eeb0bfb74c8dbff5bd47d4c1c98a', // HSK
+      '0xa29c9a740de8194e4016747e9a04a84946ada0a5', // NUMI
+    ],
     ownTokens: ['0xE66747a101bFF2dBA3697199DCcE5b743b454759'], // GT
     "owners": [
       "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
@@ -86,6 +93,10 @@ const config = {
     ]
   },
   "arbitrum": {
+    tokens: [
+      ...defaultTokens.arbitrum,
+      '0xd3ea09206d4a76361e369e16b4ff37a89838623d', // FXNW
+    ],
     "owners": [
       "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
       "0x1c4b70a3968436b9a0a9cf5205c787eb81bb558c",
@@ -101,6 +112,11 @@ const config = {
     ]
   },
   "polygon": {
+    tokens: [
+      ...defaultTokens.polygon,
+      '0x98965474ecbec2f532f1f780ee37b0b05f77ca55', // SUT
+      '0xd60deba014459f07bbcc077a5b817f31dafd5229', // VATRENI
+    ],
     "owners": [
       "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
       "0x1c4b70a3968436b9a0a9cf5205c787eb81bb558c",
@@ -144,6 +160,20 @@ const config = {
     ]
   },
   "bsc": {
+    tokens: [
+      ...defaultTokens.bsc,
+      '0x5d3a12c42e5372b2cc3264ab3cdcf660a1555238', // ARIA
+      '0xb208063997db51de3f0988f8a87b0aff83a6213f', // BBT
+      '0xa4b68d48d7bc6f04420e8077e6f74bdef809dea3', // BGSC
+      '0xfed13d0c40790220fbde712987079eda1ed75c51', // BTR
+      '0xaa036928c9c0df07d525b55ea8ee690bb5a628c1', // EVAA
+      '0xd55c9fb62e176a8eb6968f32958fefdd0962727e', // FHE
+      '0xd5eaaac47bd1993d661bc087e15dfb079a7f3c19', // KOMA
+      '0x8dedf84656fa932157e27c060d8613824e7979e3', // STBL
+      '0x9123400446a56176eb1b6be9ee5cf703e409f492', // TRADOOR
+      '0xe3225e11cab122f1a126a28997788e5230838ab9', // XNY
+      '0xc51a9250795c0186a6fb4a7d20a90330651e4444', // 我踏马来了
+    ],
     "owners": [
       "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
       "0x1c4b70a3968436b9a0a9cf5205c787eb81bb558c",
@@ -186,13 +216,13 @@ const config = {
     "owners": [
       "TBA6CypYJizwA9XdC7Ubgc5F1bxrQ7SqPt",
       "TCYpJ6MMzd9ytoUvD82HnS58iV75QimPh6",
-      "TDHkXgDHEiK5WhaKTccJenZKRyUMTxoREx",
-      "TN1K2zNVA399AHbp51yyPPfjaD9JNLfQpo",
-      "TUt2HuZFZvXAMmF9uh7BqujvMXsZ4F1pif",
+      // "TDHkXgDHEiK5WhaKTccJenZKRyUMTxoREx",
+      // "TN1K2zNVA399AHbp51yyPPfjaD9JNLfQpo",
+      // "TUt2HuZFZvXAMmF9uh7BqujvMXsZ4F1pif",
       "TCr9697xxWMbZznvpJh8uVQzAQR9cLXZm9",
-      "TDyR4wBeodpigiKmnwyBQC8UfsCH1T25XF",
-      "THhVZfr2Q4J3spWK84Je4ALiFyrnnSq6nN",
-      "TZJNuEg5VaYLR9kdQfjj7WE6jh4vt9JMp2",
+      // "TDyR4wBeodpigiKmnwyBQC8UfsCH1T25XF",
+      // "THhVZfr2Q4J3spWK84Je4ALiFyrnnSq6nN",
+      // "TZJNuEg5VaYLR9kdQfjj7WE6jh4vt9JMp2",
       "TYAavN2xCDro5Gdip8UU6W9oQmM43rNxzQ",
       "TLsUUQZCkcrBRxEKqZbpekdq9LWfmnndPg"
     ]
@@ -204,10 +234,16 @@ const config = {
       "addr1qyzppj9mh28q9d7x070j7aphnn6dx5lsh203zukzs7q68jqf08fcmxg8h9tvx8m529hjjnm9g3pt8vlkh95em7nup32sm78295",
       "addr1q9lqxlvk2dk8sffhr56gc4c4lckpv56l4r7wwh474caywurve9ssnt966vmezsfsppfm5sxgu5sqxacp8t7kpjzp9yxqn24ckj",
       "addr1q9lxym523pnns50dyymdv3n8vktyc0nkedr54c8d2prgxsumfyd8qtrg9yr4lqadjtczu6y94rtevjua36rv75v0qsnstezggc",
-      "addr1qyxuqrcjfyyz99yx4s307x33tu45944j607cywzvh3ykxw8c0cqknc77ed7uu7v465ufhkuu73ve6x7r9emq8vfkhxts23pyk4"
+      "addr1qyxuqrcjfyyz99yx4s307x33tu45944j607cywzvh3ykxw8c0cqknc77ed7uu7v465ufhkuu73ve6x7r9emq8vfkhxts23pyk4",
+      "addr1qxnu2g740my0f0k7g9fvmcfhp0q24gxwxmng97njernasd2f0z5l064c94kzhxwnvlhd88rtaaeewe3ulaqqwx36eq5sg4ezxv"
     ]
   },
   "solana": {
+    // Exclude delisted The Anthropic Order (TAO),
+    // a different asset from Bittensor TAO.
+    blacklistedTokens: [
+      "9cYXqd1ggyMTjwZFWnbDuf5EfLEcLuumMG67jRkJpump",
+    ],
     "owners": [
       "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
       "HiRpdAZifEsZGdzQ5Xo5wcnaH3D2Jj9SoNsUzcYNK78J",
@@ -222,7 +258,8 @@ const config = {
       "DevD35PrcsJfg9CwpypmrD7GsYMRQpZQx6rfeSbkVtFp",
       "5zzEaL86dT4cTz6reodbz6Rg9Wvet18216DTiWGEVLFG",
       "J2f6waBNipqqn2k6d9uw3bwpbapGr2pLKZd9mDczCgfz",
-      "82KzHDyeqYckpoppcby7ZyWvWUyEwHLxDWfCTSMG6dn9"
+      "82KzHDyeqYckpoppcby7ZyWvWUyEwHLxDWfCTSMG6dn9",
+      "BmDYcavQw3hKZAvXQt5QMkj5dBtpmhCCGJkH26SRkPxA"
     ]
   },
   "ripple": {
@@ -247,11 +284,16 @@ const config = {
     "owners": [
       "BVMEUTF37WNEQ6GYCZISRFHGLEMOKT5OCPPTTJXVED6JBSXKF6YJJRZRI4",
       "7BL55CRKRASIQI263JQ5H5A4JJQFSHL7RWXMCKM6YDZAIJVEZQ76SXF2S4",
-      "4EHCQSBDXQDSR4MFASDP2TGNKVDCJEKA5FUCHLAJ7FVTANR42JISNPV6UU"
+      "4EHCQSBDXQDSR4MFASDP2TGNKVDCJEKA5FUCHLAJ7FVTANR42JISNPV6UU",
+      "T7UJYD2LY7JDRVMEYMSZLMICTFZIUR3NDG3KFTFTEFQBLVCNNQXXALU7ZE"
       // "YGR5VO4VWBTWPWZKXBPNBPUGCM5BLP7DVAH2AF6LXAZBM5QKQGAXY5IXII" // getting account not found error
     ]
   },
   "base": {
+    tokens: [
+      ...defaultTokens.base,
+      '0x29cc30f9d113b356ce408667aa6433589cecbdca', // ELSA
+    ],
     "owners": [
       "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
       "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
@@ -308,7 +350,9 @@ const config = {
       "1665ypcQXKmqXtjE9yuWsZqK5MQmBQokFjPGLq5SvoKAWBjQ", // Gate Earn, nominator (bonded DOT stays in the account)
       // "123tA7zfH9XdqHX5v9W4mB4VfmrjE95yJvdvMbpWv5V851rX",
       // "15NtvAi8CGHrbaUBvXdki8GXc5YfHM9yTv6HGmaYDetLH2ob",
-      // "15dZTKqG6YZiQNiisMZP1DT4J6J9bmEEC4Bkz24nMC1ccRe2"
+      "15dZTKqG6YZiQNiisMZP1DT4J6J9bmEEC4Bkz24nMC1ccRe2", // Gate Earn 
+      "15FWs1pcTz8NbjGvBAMzmqUdWPnaLhBPwDNsJEVoAG4jc22n", // Gate Earn, nominator
+      "14cfiN47RHaKnMiW77pATFmjTpBijv8SzKgRgv7Ct1QmA8cA"
     ]
   },
   "scroll": {
@@ -452,7 +496,8 @@ const config = {
   "aptos": {
     "owners": [
       "0x0cf869189c785beaaad2f5c636ced4805aeae9cbf49070dc93aed2f16b99012a",
-      "0x664208180d23956463ab9bf0a8f2a8f095bca2e27ac9c60623a4e22e78456d3f"
+      "0x664208180d23956463ab9bf0a8f2a8f095bca2e27ac9c60623a4e22e78456d3f",
+      "0x92db577132c7e9540bbedbff16f81c46cf2f5a81ba4bba3f53f4ca5c0322a77c"
       // address not found
       // "0x8b88f330e9ee14c6571d6707c48858bdd126d715c5df145eee58f4f4f6217898",
       // "0x107ffec1dd5c5faa26dbff442253ae9fc2cb026e3e9b55a6613c10cc90904a40"
@@ -487,7 +532,8 @@ const config = {
       "WEo9Gi7T28niGb3pTwcHFDgGW4PjKDQvcS1stTxa68v73nQ",
       "bYvGgqKmEkmQKEm7P4oYFRsfrteAzksqKqRyT82mx2iWSZt",
       "Zk6pJF3cE67Eo15g7BSqtGMv3XC2T8xBHggq8ZFAPnpnpnY",
-      "aKCD8R97ifVNsVWTC2sbdbeqWG8ZGJaQcrwMBo3XvrmgR4N"
+      "aKCD8R97ifVNsVWTC2sbdbeqWG8ZGJaQcrwMBo3XvrmgR4N",
+      "ZYy1Km8LjwxZejpdnDHLm6rhEuC1qH3w2T5mLKiCHPCZoAA"
     ]
   },
   "aura": {
@@ -536,7 +582,8 @@ const config = {
       "c2TQGFWqK1WsKzWizpdf9V6uzCgnVqw7Yz9Va7G2wjQPHTY",
       "hLaXgNj9XdVZNeE1uwpv9hJKM2wEBPQ2GPZb8mLEodCnpB2",
       "fXm5HnSzWxqPrQYae4UDnXnZXfV5dmUNEEpSpCYdFPK4z69",
-      "g6rU7xYW1YDXvtyMiutyXs5UzQRcSw6bZR4xsSLznTFxfxW"
+      "g6rU7xYW1YDXvtyMiutyXs5UzQRcSw6bZR4xsSLznTFxfxW",
+      "14cfiN47RHaKnMiW77pATFmjTpBijv8SzKgRgv7Ct1QmA8cA"
     ]
   },
   "binance": {
@@ -614,7 +661,8 @@ const config = {
       "5HgKqPsEz17fBVCvd5cgWbGbapBXCn48p8LHjjvAub2kvVyd",
       "5FsWP1GxpzT11xyFBojKpE75pzp54ESDA6BYbRMPJ2nsCZE5",
       "5GSbmqT4LV2PA3TfxtakZySNkTZ1b3bqPRMo7UbBfZrp6d8k",
-      "5H9nqVMLfYWN6MiiCLrWjR1ADjR7V7FcBEenBY66NiHeKucE"
+      "5H9nqVMLfYWN6MiiCLrWjR1ADjR7V7FcBEenBY66NiHeKucE",
+      "5FgNa2o3ZWJrLphz9UmAK6wacCC53caJupwwXd7rKvPEyksF"
     ]
   },
   "bittorrent": {
@@ -898,7 +946,8 @@ const config = {
     "owners": [
       "erd1p4vy5n9mlkdys7xczegj398xtyvw2nawz00nnfh4yr7fpjh297cqtsu7lw",
       "erd1lptaaz323qjgsg67mfsa8aquffs9j8tl3khvz2v7creqgf4yeslsf2u99c",
-      "erd1cx3a4wu4kpnk0ke2hp0dp05xzvapt0lr4q86q97thqepvas2sxqsnh0533"
+      "erd1cx3a4wu4kpnk0ke2hp0dp05xzvapt0lr4q86q97thqepvas2sxqsnh0533",
+      "erd1nl5fcr6tclfr34vycvjetvgzn9eg53mdrxm29n9ny9spt4zddshs73yd0p"
     ]
   },
   "elys": {
@@ -1039,7 +1088,8 @@ const config = {
   },
   "fogo": {
     "owners": [
-      "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w"
+      "u6PJ8DtQuPFnfmwHbGFULQ4u4EgjDiyYKjVEsynXq2w",
+      "BmDYcavQw3hKZAvXQt5QMkj5dBtpmhCCGJkH26SRkPxA"
     ]
   },
   "flow": {
@@ -1179,6 +1229,7 @@ const config = {
     "owners": [
       "8fe706db7b08f957a15199e07761039a7718937aabcc0fe48bc380a4daf9afb0",
       "8f079b740ca593e6741e8a552f06352d0e6c844f6fd75533e3bd575ec76cb147",
+      "573a384c7d283958ca27961db4052e791f40b83693bb202e2424c22f4dc76f29",
       // "6463450788218283a2959d7cf4e1bfbaf422753e5c4596b593ed9d3f4cf20497"
     ]
   },
@@ -1223,7 +1274,8 @@ const config = {
     "owners": [
       "k:0d584a4cbbfd9a4878d816512894e65918e54fae13df39a6f520fc90caea2fb0",
       "k:f857de8a2a882488235eda61d3f41c4a60591d7f8daec1299ec0f20426a4cc3f",
-      "k:c1a3dabb95b06767db2ab85ed0be86133a15bfe3a80fa017cbb83216760a8181"
+      "k:c1a3dabb95b06767db2ab85ed0be86133a15bfe3a80fa017cbb83216760a8181",
+      "k:9fe89c0f4bc7d238d584c32595b10299728a476d19b6a2ccb3216015d44d6c2f"
     ]
   },
   "kardia": {
@@ -1420,7 +1472,8 @@ const config = {
       "f857de8a2a882488235eda61d3f41c4a60591d7f8daec1299ec0f20426a4cc3f",
       // "c1a3dabb95b06767db2ab85ed0be86133a15bfe3a80fa017cbb83216760a8181", // account was never created on near, the rpc rejects it with UNKNOWN_ACCOUNT
       "e10e284823bc0728f1850486fd4ccd5546249140e96823ac09f96b30363cd251",
-      "bc02e51d5f4c03611ef28d8fdbdba01b237f5a870fad7670d0a17a1a14934b97"
+      "bc02e51d5f4c03611ef28d8fdbdba01b237f5a870fad7670d0a17a1a14934b97",
+      "9fe89c0f4bc7d238d584c32595b10299728a476d19b6a2ccb3216015d44d6c2f"
     ]
   },
   "neo": {
@@ -1483,7 +1536,8 @@ const config = {
     "owners": [
       "oasis1qppfyeugxmxdx5m4gpasg4xqg296zcdndy0k2zsg",
       "oasis1qqz86qv538ff9y4exy6g3j724mq68wj7pu55rgwt",
-      "oasis1qp8f5gh8zgad5t47hc40ayw37ptcszrtsq6eh5de"
+      "oasis1qp8f5gh8zgad5t47hc40ayw37ptcszrtsq6eh5de",
+      "oasis1qqvzwa6ng59mhqv04txhqw3wewmrd2gh0g9nqvap"
     ]
   },
   "okexchain": {
@@ -1762,7 +1816,8 @@ const config = {
   },
   "supra": {
     "owners": [
-      "0x0cf869189c785beaaad2f5c636ced4805aeae9cbf49070dc93aed2f16b99012a"
+      "0x0cf869189c785beaaad2f5c636ced4805aeae9cbf49070dc93aed2f16b99012a",
+      "0x92db577132c7e9540bbedbff16f81c46cf2f5a81ba4bba3f53f4ca5c0322a77c"
     ]
   },
   "syscoin": {
@@ -1809,7 +1864,8 @@ const config = {
       "KT18yTsDxUbVrenxZsbFSx6Ai72hRHod9pHV",
       "tz1RRVLD5LEu8iaoTMGc5L1NiyiEGuSUtAwX",
       "KT1PuUGWvCypTrNu7yweWCzpX6zyuy6nq6Wu",
-      "tz1fw6VKhBZ8N7HAvCwvXSkTvQ7YcUk3w9AK"
+      "tz1fw6VKhBZ8N7HAvCwvXSkTvQ7YcUk3w9AK",
+      "tz1fydt3ABnDwzvP48214yVLAkGhSyvydBDw"
     ]
   },
   "theta": {
@@ -1859,7 +1915,11 @@ const config = {
       "UQDQSAWWKRBUm0VnUrny-9Ni_deobis0aC6XpEtalxxl_eUa",
       "UQCalNyv57ob7KK1r7nsVaY4VivZu712RTlqiEYAffoM3kJ-",
       "EQC0lrj3O0af8GotieYsTXChA_wijIIVN7Sd_wkgYLwoH07q",
-    ]
+      "0:49e7838ee420b32591abf09335187e164acf1a9d8fda1d2d43fb106ad55b4433",
+      "UQB_TpoybtDzJ9Iy10b5bB4evodZZDa7-k2eDaV7CFa_9Cfv",
+    ],
+    // default TON whitelist + EVAA (EVAA Protocol), held in Gate's TON reserve wallet UQDQSAWW...
+    tokens: [...defaultTokens.ton, 'EQBKMfjX_a_dsOLm-juxyVZytFP7_KKnzGv6J01kGc72gVBp'],
   },
   "umee": {
     "owners": [
@@ -1983,7 +2043,9 @@ const config = {
       "zil1melkmjzv6v784dlk30rhx2ck4zccqpprsdd3jt",
       "zil12zn46cppzsg0thgn7e66ugjd3c25hcl0acjaud",
       "zil1jcmadzrm6w49gegqw94esdkyhfq75y4fxl9wrv",
-      "zil12acrew80f00m4v3cs4hw9yawx7m74fwdwtmdj5"
+      "zil12acrew80f00m4v3cs4hw9yawx7m74fwdwtmdj5",
+      "zil1ezptzyd8tsxx2l79qlqyl07d9nycfur3wgesc7", // = 0xc882b111a75c0c657fc507c04fbfcd2cc984f071
+      "zil1p5rs093e2te0hfva6phjksj6eeqtfyh70mhnw4", // = 0x0d0707963952f2fba59dd06f2b425ace40b492fe
     ]
   },
   "zircuit": {
@@ -2029,13 +2091,26 @@ const config = {
       "zig1xunyznpjmj9jv5e2zwngp2qrzmulr2ggejyvt7",
     ]
   },
+  kusama: {
+    owners: [
+      "J5VsgNemdBg2bfvHresAtBZdxE67WrS656Caup3MgsBE2y7",
+      "CspNJ5uJ9WcF6Nf6sJY9YRQL3dWZmKrMnmd2qY4BXMTGEgi",
+      "GBzEM8vBsKn6UXRvBaDD4JaknUJrHPVNCngvHPooibjivdk",
+    ]
+  },
+  initia: {
+    owners: [
+      "init1xunyznpjmj9jv5e2zwngp2qrzmulr2ggkwpdz5",
+      "init155svs6sgxe55rnvs6ghprtqu0mh69kehd907tp",
+    ]
+  },
   robinhood: {
     owners: ['0xc882b111a75c0c657fc507c04fbfcd2cc984f071', '0x0d0707963952f2fba59dd06f2b425ace40b492fe'],
   }
 };
 
 // remove chains w/o historical tvl
-const unsupportedChains = ['aeternity', 'beam', 'binance', 'bitchain', 'bittensor', 'bone', 'callisto', 'clv', 'concordium', 'cmp', 'defichain', 'edg', 'elastos', 'elys', 'equilibrium', 'findora', 'flow', 'fusion', 'heiko', 'hydra', 'icon', 'interlay', 'karura', 'kintsugi', 'kusuma', 'manta_atlantic', 'lisk', 'neo', 'neo3', 'nibiru', 'ontology', 'parallel', 'pokt', 'polkadex', 'proton', 'reef', 'rvn', 'shiden', 'sora', 'stafi', 'starcoin', 'syscoin', 'telos', 'velas', 'venom', 'vite', 'waves', 'wax', 'zilliqa', 'secret', 'etn', 'zkfair', 'acala', 'harmony',
+const unsupportedChains = ['aeternity', 'beam', 'binance', 'bitchain', 'bone', 'callisto', 'clv', 'concordium', 'cmp', 'defichain', 'edg', 'elastos', 'elys', 'equilibrium', 'findora', 'flow', 'fusion', 'heiko', 'hydra', 'icon', 'interlay', 'karura', 'kintsugi', 'kusuma', 'manta_atlantic', 'lisk', 'neo', 'nibiru', 'parallel', 'pokt', 'polkadex', 'reef', 'rvn', 'shiden', 'sora', 'stafi', 'starcoin', 'syscoin', 'telos', 'velas', 'venom', 'vite', 'waves', 'wax', 'secret', 'etn', 'zkfair', 'acala', 'harmony',
   'vinu', 'rollux', 'aelf', 'ailayer', 'archway',
 ]
 
@@ -2154,6 +2229,8 @@ const earnReceiptTokens = {
       '0xC453E33Ae2d465d36fEA462BfE810cD6ab408916',
       "0xba622437b70d86EADd6F2f5fB7A5124270c35705",
       '0x7cce98e315e406a8946acce9768093d37a90372b', // Compound V3 Institutional USDC supplier
+      '0xFeBF3D13f88B613441B85519A7101dF0b6b41C89', // Aave V3 USDT supplier
+      '0x0b96F5A83F210181795cd4C63FFC00604ae207ff', // Aave V3 USDT supplier
     ],
     tokens: [
       '0x23878914efe38d27c4d67ab83ed1b93a74d4086a', // aEthUSDT (Aave v3)
@@ -2277,3 +2354,4 @@ module.exports = mergeExports([
   cexExports(config),
   gateEarnTvl,
 ]);
+Object.defineProperty(module.exports, '_rawConfig', { value: config, enumerable: false })
